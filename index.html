@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- When EMAIL_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <title>PushToRead | Rebuild your reading focus</title>
+  <meta name="description" content="A two minute reading focus diagnostic for adults whose attention has been shredded by short video feeds. Get your reader profile and a free 3 day starter drill.">
+  <link rel="canonical" href="https://pushtoread.com/">
+  <meta name="theme-color" content="#F7F3EC">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pushtoread.com/">
+  <meta property="og:title" content="PushToRead | Rebuild your reading focus">
+  <meta property="og:description" content="A two minute diagnostic for adults whose reading focus has been shredded by short video feeds. Get your reader profile and a free 3 day starter drill.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PushToRead | Rebuild your reading focus">
+  <meta name="twitter:description" content="A two minute diagnostic and a free 3 day reading drill you can start tonight.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F5D50'/%3E%3Cpath d='M7 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z M16 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z' fill='%23F7F3EC'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Analytics: add a privacy friendly analytics script here later if you want one. -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container container--wide site-header__inner">
+      <a class="wordmark" href="#top" aria-label="PushToRead home">
+        <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="7"></rect>
+          <path d="M7 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z M16 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z"></path>
+        </svg>
+        <span>PushToRead</span>
+      </a>
+      <a class="site-header__link" href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Reading focus diagnostic</p>
+        <h1 id="hero-title">Your attention isn't broken. It's been trained.</h1>
+        <p class="hero__sub">Short video feeds teach your brain to expect something new every few seconds. A book can't compete with that. The good news is that focus responds to practice. Take the two minute diagnostic and get a free 3 day drill you can start tonight.</p>
+        <button type="button" class="btn btn--primary js-start">Start the diagnostic</button>
+        <p class="hero__note">6 questions. About two minutes. Free.</p>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="container container--wide">
+        <h2 id="problem-title">Why books feel harder than they used to</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Feeds reward switching</h3>
+            <p>Every swipe brings something new. Your brain learns that the next hit is one flick away, so staying on one page starts to feel like effort.</p>
+          </article>
+          <article class="card">
+            <h3>Skimming becomes the default</h3>
+            <p>When you read in fragments all day, your eyes learn to hunt for the point and move on. Then a novel feels slow, and you reread the same paragraph three times.</p>
+          </article>
+          <article class="card">
+            <h3>Stamina fades without use</h3>
+            <p>Long reading is a skill you build by doing it. Stop doing it for a while and it gets rusty. Rusty is not gone.</p>
+          </article>
+        </div>
+        <p class="section__close">This isn't a character flaw. It's a habit loop, and habit loops respond to practice.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How the diagnostic works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Answer six questions</h3>
+            <p>About your reading stamina, your phone habits, and your hardest time of day.</p>
+          </li>
+          <li>
+            <h3>Get your reader profile</h3>
+            <p>See which pattern is getting in your way and what to work on first.</p>
+          </li>
+          <li>
+            <h3>Start the free drill tonight</h3>
+            <p>A 3 day starter drill shows up right on your results. No download needed.</p>
+          </li>
+        </ol>
+        <button type="button" class="btn btn--ghost js-start">Start the diagnostic</button>
+      </div>
+    </section>
+
+    <section class="section" id="quiz" aria-label="Reading focus diagnostic">
+      <div class="container">
+        <noscript>
+          <p class="card">The diagnostic needs JavaScript. You can still read the newsletter at <a href="https://pushtoread.substack.com">pushtoread.substack.com</a>.</p>
+        </noscript>
+
+        <div class="quiz-card" id="quiz-card" hidden>
+          <div class="progress">
+            <p class="progress__label" id="progress-label">Question 1 of 6</p>
+            <div class="progress__track" id="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-labelledby="progress-label">
+              <div class="progress__fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <p class="visually-hidden" id="quiz-live" aria-live="polite"></p>
+
+          <form id="question-form" novalidate>
+            <div id="question-mount"></div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn--ghost" id="btn-back">Back</button>
+              <button type="submit" class="btn btn--primary" id="btn-next" disabled>Next</button>
+            </div>
+          </form>
+
+          <form id="email-form" novalidate hidden>
+            <h2 class="quiz-q" id="email-title" tabindex="-1">Where should we send your drill?</h2>
+            <p class="muted">Your results and the 3 day drill show up on the next screen. We'll also email you a copy so you can find it later.</p>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden>Please enter a valid email so we can send your drill.</p>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="newsletter" name="newsletter">
+              <span>Also send me the PushToRead newsletter. Unsubscribe anytime.</span>
+            </label>
+
+            <p class="small muted">No spam. We never sell your email.</p>
+
+            <div class="quiz-nav">
+              <button type="button" class="btn btn--ghost" id="btn-email-back">Back</button>
+              <button type="submit" class="btn btn--primary" id="btn-email">Show my results</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-title" hidden>
+      <div class="container" id="results-mount"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--wide">
+      <p>&copy; <span id="year">2026</span> PushToRead</p>
+      <p class="small">PushToRead offers self paced reading and focus practice. It is not medical, psychological, or clinical advice.</p>
+      <p class="small"><a href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
