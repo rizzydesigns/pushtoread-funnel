@@ -108,6 +108,34 @@
     }
   };
 
+  /* Workbook preview carousel. Swap src paths or captions here. */
+  var PREVIEW_SLIDES = [
+    {
+      src: "assets/preview-1.png",
+      alt: "Workbook preview, Week 1",
+      week: "Week 1",
+      title: "Break the reflex",
+      lines: ["Sprint: 10 to 15 minutes", "Phone-friction setup", "Urge tally"],
+      caption: "Every day is one page. A timed sprint, a simple before, during, and after routine, and a spot to tally the urges. Open it and go."
+    },
+    {
+      src: "assets/preview-2.png",
+      alt: "Workbook preview, Week 2",
+      week: "Week 2",
+      title: "Build stamina",
+      lines: ["Sprint: up to 30 minutes", "Three-line recall check", "Pages read"],
+      caption: "Sessions grow a few minutes at a time, and a quick recall check after each one means you keep what you read instead of rereading it."
+    },
+    {
+      src: "assets/preview-3.png",
+      alt: "Workbook preview, Week 3",
+      week: "Week 3",
+      title: "Hold the page",
+      lines: ["Longer reading blocks", "Harder books, on purpose", "Low-energy night picks"],
+      caption: "Longer blocks, harder books, and a plan for tired days, so the habit holds after day 21 instead of fading."
+    }
+  ];
+
   var GOAL_SHORT = {
     finish: "finish books again",
     work: "focus better for work or study",
@@ -115,11 +143,6 @@
     deep: "read deeply and remember more"
   };
 
-  var DRILL_SHORT = [
-    { day: 1, time: "10 min", text: "Phone in another room. Read, and make a tally mark every time you want to check it." },
-    { day: 2, time: "15 min", text: "When the urge hits, finish the sentence, breathe, and keep going. Recap in three lines." },
-    { day: 3, time: "20 min", text: "Two 10-minute blocks with a phone-free break. Compare your tallies across all three days." }
-  ];
 
   var GOAL_LINES = {
     finish: "You want to finish books again. This drill builds the stamina that gets you to the last page.",
@@ -135,36 +158,6 @@
     bedtime: "Bedtime is when the scroll wins. Keep a paper book by your bed and charge your phone outside the room."
   };
 
-  var DRILL = [
-    {
-      day: 1, title: "Baseline", time: "10 minutes",
-      steps: [
-        "Put your phone in another room.",
-        "Set a timer for 10 minutes and read.",
-        "Every time you feel the urge to check something, make a tally mark. Don't fight the urge. Just mark it and keep reading.",
-        "When the timer ends, write one sentence about what you read, from memory.",
-        "Write down your tally count. This is your starting point."
-      ]
-    },
-    {
-      day: 2, title: "Ride the urge", time: "15 minutes",
-      steps: [
-        "Same setup, 15 minutes.",
-        "When an urge hits, finish the sentence you're on, take one slow breath, make your tally mark, and keep going.",
-        "When the timer ends, write three sentences about what you read, from memory.",
-        "Compare today's tally with yesterday's. Don't judge it. Just notice."
-      ]
-    },
-    {
-      day: 3, title: "Stretch", time: "20 minutes",
-      steps: [
-        "Two 10-minute blocks with a 2-minute break between them.",
-        "During the break, look out a window or stretch. No phone.",
-        "When you finish, write a short recap and your tally count.",
-        "Look at all three days side by side. Fewer marks, more pages, or a clearer recap all count as progress."
-      ]
-    }
-  ];
 
   /* ========== STATE ========== */
   function freshState() {
@@ -356,27 +349,127 @@
     ]);
   }
 
-  function buildDrill() {
-    var list = el("ol", { className: "drill-list" });
-    for (var i = 0; i < DRILL_SHORT.length; i++) {
-      var d = DRILL_SHORT[i];
-      var cb = el("input", { type: "checkbox", "data-day": String(d.day), "aria-label": "Day " + d.day + " done" });
-      if (drillDone[d.day]) cb.checked = true;
-      list.appendChild(el("li", { className: "drill-row" }, [
-        el("div", { className: "drill-row__meta" }, [
-          el("span", { className: "drill-row__day", text: "Day " + d.day }),
-          el("span", { className: "badge", text: d.time })
-        ]),
-        el("p", { className: "drill-row__text", text: d.text }),
-        el("label", { className: "drill-row__done" }, [cb, el("span", { text: "Done" })])
-      ]));
+  function buildCarousel() {
+    var total = PREVIEW_SLIDES.length;
+    var track = el("div", {
+      className: "carousel__track",
+      tabindex: "0",
+      "aria-label": "Workbook preview slides. Use the arrow keys to move between slides."
+    });
+    var dots = el("div", { className: "carousel__dots" });
+    var dotButtons = [];
+
+    for (var i = 0; i < total; i++) {
+      var sl = PREVIEW_SLIDES[i];
+      var lineList = el("ul", { className: "mock__lines" });
+      for (var j = 0; j < sl.lines.length; j++) lineList.appendChild(el("li", { text: sl.lines[j] }));
+
+      var img = el("img", { className: "carousel__img", src: sl.src, alt: sl.alt, decoding: "async" });
+      var slide = el("div", {
+        className: "carousel__slide",
+        role: "group",
+        "aria-roledescription": "slide",
+        "aria-label": (i + 1) + " of " + total
+      }, [
+        img,
+        // Shown only when the preview image is missing.
+        el("div", { className: "mock", "aria-hidden": "true" }, [
+          el("p", { className: "mock__tag", text: "Workbook preview" }),
+          el("p", { className: "mock__week", text: sl.week }),
+          el("p", { className: "mock__title", text: sl.title }),
+          lineList,
+          el("span", { className: "mock__rule" }),
+          el("span", { className: "mock__rule" }),
+          el("span", { className: "mock__rule mock__rule--short" })
+        ])
+      ]);
+      // The styled mock card shows by default. The real image only appears
+      // once it has loaded, so a missing file never shows a broken icon.
+      (function (slideEl, imgEl) {
+        var ok = function () { if (imgEl.naturalWidth > 0) slideEl.classList.add("has-image"); };
+        imgEl.addEventListener("load", ok);
+        if (imgEl.complete) ok();
+      })(slide, img);
+      track.appendChild(slide);
+
+      var dot = el("button", { type: "button", className: "carousel__dot", "aria-label": "Go to slide " + (i + 1) });
+      dotButtons.push(dot);
+      dots.appendChild(dot);
     }
 
-    return el("div", { className: "result-block result-step", id: "results-drill" }, [
-      el("p", { className: "eyebrow", text: "Step 2. Start tonight" }),
-      el("h3", { text: "Your free 3-day starter" }),
-      el("p", { className: "muted", text: "A paper book, a kitchen timer, a scrap of paper. That's it." }),
-      list
+    var prev = el("button", { type: "button", className: "carousel__arrow carousel__arrow--prev", "aria-label": "Previous slide" }, [el("span", { "aria-hidden": "true", text: "\u2039" })]);
+    var next = el("button", { type: "button", className: "carousel__arrow carousel__arrow--next", "aria-label": "Next slide" }, [el("span", { "aria-hidden": "true", text: "\u203A" })]);
+    var counter = el("p", { className: "carousel__count", text: "1 / " + total });
+    var caption = el("p", { className: "carousel__caption", "aria-live": "polite", text: PREVIEW_SLIDES[0].caption });
+
+    var current = 0;
+    function update(index) {
+      current = index;
+      counter.textContent = (index + 1) + " / " + total;
+      caption.textContent = PREVIEW_SLIDES[index].caption;
+      for (var k = 0; k < dotButtons.length; k++) {
+        if (k === index) { dotButtons[k].classList.add("is-active"); dotButtons[k].setAttribute("aria-current", "true"); }
+        else { dotButtons[k].classList.remove("is-active"); dotButtons[k].removeAttribute("aria-current"); }
+      }
+      prev.disabled = index === 0;
+      next.disabled = index === total - 1;
+    }
+    function goTo(index) {
+      index = Math.max(0, Math.min(total - 1, index));
+      var left = index * track.clientWidth;
+      try { track.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" }); }
+      catch (e) { track.scrollLeft = left; }
+      update(index);
+    }
+
+    prev.addEventListener("click", function () { goTo(current - 1); });
+    next.addEventListener("click", function () { goTo(current + 1); });
+    for (var d = 0; d < dotButtons.length; d++) {
+      (function (idx) { dotButtons[idx].addEventListener("click", function () { goTo(idx); }); })(d);
+    }
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+    });
+
+    // Swipe support comes from native scroll snapping. Sync the caption after a swipe.
+    var scrollTimer = null;
+    track.addEventListener("scroll", function () {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var w = track.clientWidth || 1;
+        var idx = Math.round(track.scrollLeft / w);
+        if (idx !== current) update(Math.max(0, Math.min(total - 1, idx)));
+      }, 80);
+    });
+
+    // Keep the current slide in place if the screen rotates or resizes.
+    window.addEventListener("resize", function () {
+      track.scrollLeft = current * track.clientWidth;
+    });
+
+    update(0);
+
+    var carousel = el("div", {
+      className: "carousel",
+      role: "region",
+      "aria-roledescription": "carousel",
+      "aria-label": "21-Day Protocol workbook preview"
+    }, [
+      el("div", { className: "carousel__frame" }, [track]),
+      el("div", { className: "carousel__nav" }, [
+        prev,
+        el("div", { className: "carousel__status" }, [dots, counter]),
+        next
+      ]),
+      caption
+    ]);
+
+    return el("div", { className: "result-block result-step", id: "results-preview" }, [
+      el("p", { className: "eyebrow", text: "Step 2. Your next 21 days" }),
+      el("h3", { text: "Flip through the workbook" }),
+      el("p", { className: "muted preview__intro", text: "One short drill a day. Each week builds on the last." }),
+      carousel
     ]);
   }
 
@@ -418,9 +511,9 @@
 
     return el("div", { className: "result-block result-step", id: "results-offer" }, [
       el("section", { className: "offer", "aria-labelledby": "offer-title" }, [
-        el("p", { className: "eyebrow", text: "Step 3. Keep going" }),
+        el("p", { className: "eyebrow", text: "Get the workbook" }),
         el("h3", { id: "offer-title", text: "The 21-Day Reading & Focus Drill Protocol" }),
-        el("p", { className: "offer__lead", text: "Three days shows you it's possible. Twenty-one days makes it stick." }),
+        el("p", { className: "offer__lead", text: "Your result shows where you are. Twenty-one days of short drills rebuilds what the feed wore down." }),
         el("p", { className: "offer__subhead", text: "What changes over 21 days" }),
         ul,
         el("p", { className: "offer__includes", text: "21 daily drills · Tracking pages · Printable workbook" }),
@@ -458,15 +551,15 @@
       el("p", { className: "results__body", text: arch.body })
     ]));
 
-    // Step 2. Free 3-day starter drill
-    rm.appendChild(buildDrill());
+    // Step 2. Workbook preview, leading into the offer
+    rm.appendChild(buildCarousel());
+    var offer = buildOffer(arch, result.key);
+    offer.className = "result-block result-offer";
+    rm.appendChild(offer);
 
-    // Step 3. Full 21-day protocol offer
-    rm.appendChild(buildOffer(arch, result.key));
-
-    rm.appendChild(el("p", { className: "results__links" }, [
+    rm.appendChild(el("div", { className: "results__links" }, [
       retake,
-      el("a", { href: CONFIG.NEWSLETTER_URL, rel: "noopener", text: "Read the newsletter" })
+      el("a", { className: "results__link", href: CONFIG.NEWSLETTER_URL, rel: "noopener", text: "Read the newsletter" })
     ]));
 
     // Dedicated view: hide the quiz section so results sit right under the banner.
@@ -694,7 +787,7 @@
 
     // Email note: only promise an emailed copy once an email tool is connected.
     if (CONFIG.EMAIL_WEBHOOK_URL && $("email-note")) {
-      $("email-note").textContent = "Your reader profile and free 3-day starter drill appear right here on the next screen, so you can start tonight. We'll also email you a copy so you can find it later.";
+      $("email-note").textContent = "Your reader profile and first move appear right here on the next screen. We'll also email you a copy so you can find it later.";
     }
 
     if (state.completed) {
