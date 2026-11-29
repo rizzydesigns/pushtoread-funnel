@@ -306,7 +306,7 @@
     state.started = true;
     saveState();
     setFocused(true);
-    hideIntro();
+    showIntro();
     quizCard.hidden = false;
     renderStep(true);
     scrollToTop();
@@ -767,9 +767,15 @@
     }
   }
 
+  // The intro is the "Six questions. One minute." header above the quiz card.
+  // It shows during the quiz and hides on the results view.
   function hideIntro() {
     var intro = $("quiz-intro");
     if (intro) intro.hidden = true;
+  }
+  function showIntro() {
+    var intro = $("quiz-intro");
+    if (intro) intro.hidden = false;
   }
 
   /* ========== INIT ========== */
@@ -811,7 +817,7 @@
       showResults(false);
     } else if (state.started) {
       setFocused(true);
-      hideIntro();
+      showIntro();
       quizCard.hidden = false;
       renderStep(false);
     }

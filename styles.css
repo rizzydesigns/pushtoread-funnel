@@ -223,6 +223,8 @@ p + p { margin-top: .9rem; }
 .btn--primary:hover { background: var(--oxblood-2); color: var(--cream); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--cream); }
+.btn--brass { background: #C89D54; color: var(--ink); margin-top: 2rem; }
+.btn--brass:hover { background: #D9B26C; color: var(--ink); }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn--primary:disabled:hover { background: var(--oxblood); }
 .btn--lg { min-height: 62px; font-size: 1.1rem; }
@@ -268,6 +270,13 @@ p + p { margin-top: .9rem; }
   color: var(--on-dark-muted);
 }
 
+/* Landing view: the diagnostic area (banner, nav bar, quiz, results)
+   only exists in the focused view, so nothing hangs open at the bottom. */
+body:not(.is-focused) .divider,
+body:not(.is-focused) #focus-bar,
+body:not(.is-focused) #quiz,
+body:not(.is-focused) #results-view { display: none !important; }
+
 /* Focused view: diagnostic and results only */
 body.is-focused #top,
 body.is-focused #why,
@@ -303,7 +312,8 @@ body.is-focused .focus-bar + .section { padding-top: 24px; }
 
 /* Quiz */
 .quiz-intro { text-align: left; }
-.quiz-intro .btn { margin-top: 1.5rem; }
+.quiz-intro { margin-bottom: 24px; }
+.quiz-intro h2 { margin-bottom: .5rem; }
 .quiz-card {
   background: var(--white);
   border: 1px solid var(--line);
