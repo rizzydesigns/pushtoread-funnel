@@ -200,6 +200,7 @@ p + p { margin-top: .9rem; }
 .hero { padding: 40px 0 56px; }
 .hero h1 { margin-bottom: 1rem; max-width: 14em; text-wrap: balance; }
 .hero__sub { color: var(--ink-soft); font-size: clamp(1.05rem, 4.6vw, 1.25rem); line-height: 1.5; max-width: 30em; margin-bottom: 1.75rem; }
+.hero__sub-line { display: block; }
 .hero__ctas { display: flex; flex-direction: column; gap: 12px; }
 .hero__note { margin-top: 1rem; font-size: .9rem; color: var(--muted); }
 
@@ -927,6 +928,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .quiz-nav .btn--primary { margin-left: auto; }
   .section { padding: 96px 0; }
   .hero { padding: 80px 0 56px; }
+  .hero__sub .hero__sub-line { display: inline; }
+  .hero__sub .hero__sub-line--cta { display: block; }
   .brand__logo { width: 52px; height: 52px; }
   .topbar__inner { min-height: 72px; }
   .divider { padding-top: 88px; gap: 24px; }
