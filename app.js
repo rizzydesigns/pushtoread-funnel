@@ -296,10 +296,36 @@
     }
     state.started = true;
     saveState();
+    setFocused(true);
     hideIntro();
     quizCard.hidden = false;
     renderStep(true);
-    scrollToEl(quizCard);
+    scrollToTop();
+  }
+
+  /* ========== FOCUSED VIEW ==========
+     While the diagnostic or results are active, hide the landing sections
+     (hero, why, protocol) so only the header, banner, quiz or results,
+     and footer remain. */
+  function setFocused(on) {
+    if (on) document.body.classList.add("is-focused");
+    else document.body.classList.remove("is-focused");
+  }
+
+  function scrollToTop() {
+    try { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function backToOverview() {
+    // Keeps quiz progress and results. The hero button resumes where they left off.
+    setFocused(false);
+    scrollToTop();
+    var heroTitle = $("hero-title");
+    if (heroTitle) {
+      heroTitle.setAttribute("tabindex", "-1");
+      focusEl(heroTitle);
+    }
   }
 
   /* ========== RENDERING: RESULTS ========== */
@@ -444,7 +470,8 @@
     hideIntro();
     $("quiz").hidden = true;
     resultsSection.hidden = false;
-    scrollToEl(resultsSection);
+    setFocused(true);
+    scrollToTop();
     if (moveFocus) focusEl($("results-title"));
   }
 
@@ -581,6 +608,18 @@
 
     emailForm.addEventListener("submit", onEmailSubmit);
 
+    $("btn-overview").addEventListener("click", backToOverview);
+    $("btn-restart").addEventListener("click", retakeQuiz);
+
+    // The logo links to #top, which is hidden in the focused view, so use it as a way back.
+    var brand = document.querySelector(".brand");
+    if (brand) brand.addEventListener("click", function (e) {
+      if (document.body.classList.contains("is-focused")) {
+        e.preventDefault();
+        backToOverview();
+      }
+    });
+
     $("email").addEventListener("input", function () {
       if (!$("email-error").hidden && EMAIL_RE.test(this.value.trim())) {
         $("email-error").hidden = true;
@@ -649,9 +688,15 @@
 
     bindEvents();
 
+    // Email note: only promise an emailed copy once an email tool is connected.
+    if (CONFIG.EMAIL_WEBHOOK_URL && $("email-note")) {
+      $("email-note").textContent = "Your reader profile and free 3-day starter drill appear right here on the next screen, so you can start tonight. We'll also email you a copy so you can find it later.";
+    }
+
     if (state.completed) {
       showResults(false);
     } else if (state.started) {
+      setFocused(true);
       hideIntro();
       quizCard.hidden = false;
       renderStep(false);

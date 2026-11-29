@@ -180,7 +180,8 @@ p + p { margin-top: .9rem; }
   max-width: 62%;
   height: auto;
 }
-.divider + .section { padding-top: 40px; }
+.divider + .section,
+.divider + .focus-bar + .section { padding-top: 40px; }
 .divider__text {
   display: none;
   font-family: var(--display);
@@ -266,6 +267,39 @@ p + p { margin-top: .9rem; }
   line-height: 1.6;
   color: var(--on-dark-muted);
 }
+
+/* Focused view: diagnostic and results only */
+body.is-focused #top,
+body.is-focused #why,
+body.is-focused #protocol { display: none; }
+body.is-focused .divider { padding-top: 32px; }
+
+.focus-bar { display: none; }
+body.is-focused .focus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 20px;
+}
+.focus-bar__btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.focus-bar__btn:hover { color: var(--oxblood-2); }
+body.is-focused .divider + .focus-bar + .section,
+body.is-focused .focus-bar + .section { padding-top: 24px; }
+.divider + .focus-bar + .section { padding-top: 40px; }
 
 /* Quiz */
 .quiz-intro { text-align: left; }
@@ -561,7 +595,9 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .brand__logo { width: 52px; height: 52px; }
   .topbar__inner { min-height: 72px; }
   .divider { padding-top: 88px; gap: 24px; }
-  .divider + .section { padding-top: 56px; }
+  .divider + .section,
+  .divider + .focus-bar + .section { padding-top: 56px; }
+  body.is-focused .focus-bar + .section { padding-top: 32px; }
   .divider__img { width: 360px; }
   .site-footer__inner { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 40px; }
   .site-footer__main { flex: 1 1 420px; }
@@ -584,7 +620,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 /* Print: results and drill only */
 @media print {
   body { background: #fff; font-size: 12pt; }
-  .topbar, .divider, .hero, #why, #protocol, #quiz, .offer, .results__links, .btn, .skip-link, .site-footer { display: none !important; }
+  .topbar, .divider, .focus-bar, .hero, #why, #protocol, #quiz, .offer, .results__links, .btn, .skip-link, .site-footer { display: none !important; }
   .results { padding: 0; }
   .drill-day, .meter, .expectations, .callout, .personal { box-shadow: none; background: #fff; border: 1px solid #999; break-inside: avoid; }
   a { color: #000; }
