@@ -685,6 +685,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   scroll-snap-align: start;
   scroll-snap-stop: always;
   aspect-ratio: 4 / 5;
+  max-height: 520px;
   display: flex; align-items: center; justify-content: center;
   padding: 18px;
 }
@@ -767,13 +768,55 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .carousel__dot.is-active::before { background: var(--oxblood); transform: scale(1.15); }
 .carousel__count { font-size: .85rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
 .carousel__caption {
-  margin-top: 10px;
-  min-height: 4.8em;
+  margin-top: 14px;
+  min-height: 7.2em;
+}
+.carousel__payoff {
   font-family: var(--display);
-  font-size: 1.12rem;
-  line-height: 1.45;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--oxblood);
+}
+.carousel__detail {
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.carousel__jump {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: 4px;
+}
+.carousel__jump:hover { color: var(--oxblood-2); }
+
+/* Bridge from preview into the offer */
+.bridge {
+  margin: 2.5rem 0 0;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.bridge::before {
+  content: "";
+  width: 1px; height: 36px;
+  background: var(--brass);
+  margin-bottom: 14px;
+}
+.bridge__line {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--ink);
 }
+.bridge__sub { margin-top: 4px; font-size: 1.05rem; color: var(--muted); }
+.bridge + .result-offer { margin-top: 1.25rem; }
 
 .result-offer { margin-top: 2.5rem; }
 
@@ -811,7 +854,8 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .site-footer__links { margin: 0; }
 
 @media (max-width: 359px) {
-  .carousel__caption { min-height: 6.4em; font-size: 1.05rem; }
+  .carousel__caption { min-height: 8.6em; }
+  .carousel__payoff { font-size: 1.2rem; }
 }
 
 /* Tablet and up */
@@ -836,7 +880,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .offer { padding: 44px 48px 36px; }
   .carousel__slide { aspect-ratio: 16 / 11; padding: 24px; }
   .mock { width: auto; aspect-ratio: 4 / 5; height: 90%; }
-  .carousel__caption { min-height: 3.2em; font-size: 1.2rem; }
+  .carousel__caption { min-height: 4.6em; }
   .offer .offer__cta { width: auto; min-width: 320px; }
   .features { grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .feature:nth-last-child(2) { border-bottom: 1px solid rgba(182, 141, 76, .35); }

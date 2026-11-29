@@ -116,7 +116,8 @@
       week: "Week 1",
       title: "Break the reflex",
       lines: ["Sprint: 10 to 15 minutes", "Phone-friction setup", "Urge tally"],
-      caption: "Every day is one page. A timed sprint, a simple before, during, and after routine, and a spot to tally the urges. Open it and go."
+      payoff: "Stop grabbing your phone on autopilot.",
+      caption: "Week 1 trains the pause between the urge and the grab, so the reflex loosens its hold on your evenings."
     },
     {
       src: "assets/preview-2.png",
@@ -124,7 +125,8 @@
       week: "Week 2",
       title: "Build stamina",
       lines: ["Sprint: up to 30 minutes", "Three-line recall check", "Pages read"],
-      caption: "Sessions grow a few minutes at a time, and a quick recall check after each one means you keep what you read instead of rereading it."
+      payoff: "Read longer without burning out.",
+      caption: "Sessions grow a few minutes at a time, so your stamina builds before reading ever feels like a chore."
     },
     {
       src: "assets/preview-3.png",
@@ -132,7 +134,8 @@
       week: "Week 3",
       title: "Hold the page",
       lines: ["Longer reading blocks", "Harder books, on purpose", "Low-energy night picks"],
-      caption: "Longer blocks, harder books, and a plan for tired days, so the habit holds after day 21 instead of fading."
+      payoff: "Remember what you read.",
+      caption: "Recall checks help you keep it the first time, and low-energy picks keep the streak alive on tired nights."
     }
   ];
 
@@ -400,13 +403,16 @@
     var prev = el("button", { type: "button", className: "carousel__arrow carousel__arrow--prev", "aria-label": "Previous slide" }, [el("span", { "aria-hidden": "true", text: "\u2039" })]);
     var next = el("button", { type: "button", className: "carousel__arrow carousel__arrow--next", "aria-label": "Next slide" }, [el("span", { "aria-hidden": "true", text: "\u203A" })]);
     var counter = el("p", { className: "carousel__count", text: "1 / " + total });
-    var caption = el("p", { className: "carousel__caption", "aria-live": "polite", text: PREVIEW_SLIDES[0].caption });
+    var payoff = el("p", { className: "carousel__payoff", text: PREVIEW_SLIDES[0].payoff });
+    var detail = el("p", { className: "carousel__detail", text: PREVIEW_SLIDES[0].caption });
+    var caption = el("div", { className: "carousel__caption", "aria-live": "polite" }, [payoff, detail]);
 
     var current = 0;
     function update(index) {
       current = index;
       counter.textContent = (index + 1) + " / " + total;
-      caption.textContent = PREVIEW_SLIDES[index].caption;
+      payoff.textContent = PREVIEW_SLIDES[index].payoff;
+      detail.textContent = PREVIEW_SLIDES[index].caption;
       for (var k = 0; k < dotButtons.length; k++) {
         if (k === index) { dotButtons[k].classList.add("is-active"); dotButtons[k].setAttribute("aria-current", "true"); }
         else { dotButtons[k].classList.remove("is-active"); dotButtons[k].removeAttribute("aria-current"); }
@@ -450,6 +456,12 @@
 
     update(0);
 
+    var jump = el("a", { className: "carousel__jump", href: "#results-offer", text: "Get all 21 days" + (CONFIG.PRICE_LABEL ? " for " + CONFIG.PRICE_LABEL : "") + " \u2193" });
+    jump.addEventListener("click", function (e) {
+      e.preventDefault();
+      scrollToEl($("results-offer"));
+    });
+
     var carousel = el("div", {
       className: "carousel",
       role: "region",
@@ -468,8 +480,9 @@
     return el("div", { className: "result-block result-step", id: "results-preview" }, [
       el("p", { className: "eyebrow", text: "Step 2. Your next 21 days" }),
       el("h3", { text: "Flip through the workbook" }),
-      el("p", { className: "muted preview__intro", text: "One short drill a day. Each week builds on the last." }),
-      carousel
+      el("p", { className: "muted preview__intro", text: "One short drill a day. Here's what each week builds." }),
+      carousel,
+      jump
     ]);
   }
 
@@ -553,6 +566,10 @@
 
     // Step 2. Workbook preview, leading into the offer
     rm.appendChild(buildCarousel());
+    rm.appendChild(el("div", { className: "bridge" }, [
+      el("p", { className: "bridge__line", text: "Day 1 takes 10 minutes." }),
+      el("p", { className: "bridge__sub", text: "You could start it tonight." })
+    ]));
     var offer = buildOffer(arch, result.key);
     offer.className = "result-block result-offer";
     rm.appendChild(offer);
