@@ -18,7 +18,7 @@
   var CONFIG = {
     CHECKOUT_URL: "https://example.com/checkout-placeholder",
     CHECKOUT_PLATFORM_NAME: "our checkout partner",
-    PRICE_LABEL: "",
+    PRICE_LABEL: "$24",
     REFUND_NOTE: "",
     EMAIL_WEBHOOK_URL: "",
     NEWSLETTER_URL: "https://pushtoread.substack.com",
@@ -85,28 +85,41 @@
     looper: {
       name: "The Dopamine Looper",
       tagline: "Your phone is setting the pace.",
-      body: "Feeds have trained a fast reward loop, and a quiet page feels flat next to it. You probably pick up your phone before you decide to. Your first job isn't to read more. It's to make the feed harder to reach while you read.",
+      body: "Feeds trained a fast reward loop, so a quiet page feels flat. Your hand reaches for the phone before you decide to. First move: distance, not willpower.",
       tweak: "Before each session, put your phone in another room, not just face down. Distance breaks the reflex faster than willpower."
     },
     skimmer: {
       name: "The Fragmented Skimmer",
       tagline: "You read the words. The meaning slips away.",
-      body: "You catch the shape of a paragraph and lose the substance, so you reread. That's skimming habits from screens showing up on paper. Your first job is to slow down on purpose and check what you kept.",
+      body: "Screens trained your eyes to grab the point and move on. On paper, that means the meaning slips and you reread. First move: slow down and check what you kept.",
       tweak: "Read with a pencil. After every page, mark one line that mattered. If you can't find one, reread that page slowly once, then move on."
     },
     stalled: {
       name: "The Stalled Reader",
       tagline: "You want to read. Your stamina runs out fast.",
-      body: "You start books and mean it. Then ten minutes in, you're done. Stamina comes back through short sessions that grow a little each day, not big weekend marathons that leave you drained.",
+      body: "You start books and mean it, then run out of steam ten minutes in. Stamina is a skill, and it's rusty. First move: short sessions that grow a little each day.",
       tweak: "Stop each session one minute before you want to. Ending while it still feels easy makes tomorrow's session easier to start."
     },
     steady: {
       name: "The Steady Reader",
       tagline: "Your focus is in good shape. Let's protect it.",
-      body: "Feeds haven't taken much from you yet, and you can still settle into a book. The risk is slow drift. The drill below helps you keep that focus and push into longer, deeper reading.",
+      body: "You can still settle into a book. The risk is slow drift as the feed chips away at it. First move: stretch into longer, deeper sessions while it's easy.",
       tweak: "Pick a book slightly harder than your usual. Use the drill to stretch, not just maintain."
     }
   };
+
+  var GOAL_SHORT = {
+    finish: "finish books again",
+    work: "focus better for work or study",
+    phone: "spend less time on your phone",
+    deep: "read deeply and remember more"
+  };
+
+  var DRILL_SHORT = [
+    { day: 1, time: "10 min", text: "Phone in another room. Read, and make a tally mark every time you want to check it." },
+    { day: 2, time: "15 min", text: "When the urge hits, finish the sentence, breathe, and keep going. Recap in three lines." },
+    { day: 3, time: "20 min", text: "Two 10-minute blocks with a phone-free break. Compare your tallies across all three days." }
+  ];
 
   var GOAL_LINES = {
     finish: "You want to finish books again. This drill builds the stamina that gets you to the last page.",
@@ -343,39 +356,27 @@
     ]);
   }
 
-  function buildDrill(arch) {
-    var list = el("div", { className: "drill" });
-    for (var i = 0; i < DRILL.length; i++) {
-      var d = DRILL[i];
-      var ul = el("ul");
-      for (var j = 0; j < d.steps.length; j++) ul.appendChild(el("li", { text: d.steps[j] }));
-
-      var cb = el("input", { type: "checkbox", "data-day": String(d.day) });
+  function buildDrill() {
+    var list = el("ol", { className: "drill-list" });
+    for (var i = 0; i < DRILL_SHORT.length; i++) {
+      var d = DRILL_SHORT[i];
+      var cb = el("input", { type: "checkbox", "data-day": String(d.day), "aria-label": "Day " + d.day + " done" });
       if (drillDone[d.day]) cb.checked = true;
-
-      list.appendChild(el("article", { className: "drill-day" }, [
-        el("div", { className: "drill-day__head" }, [
-          el("div", null, [
-            el("p", { className: "drill-day__label", text: "Day " + d.day }),
-            el("h4", { text: d.title })
-          ]),
+      list.appendChild(el("li", { className: "drill-row" }, [
+        el("div", { className: "drill-row__meta" }, [
+          el("span", { className: "drill-row__day", text: "Day " + d.day }),
           el("span", { className: "badge", text: d.time })
         ]),
-        ul,
-        el("label", { className: "check" }, [cb, el("span", { text: "Done" })])
+        el("p", { className: "drill-row__text", text: d.text }),
+        el("label", { className: "drill-row__done" }, [cb, el("span", { text: "Done" })])
       ]));
     }
 
     return el("div", { className: "result-block result-step", id: "results-drill" }, [
       el("p", { className: "eyebrow", text: "Step 2. Start tonight" }),
-      el("h3", { text: "Your free 3-day starter drill" }),
-      el("p", { text: "Start tonight. You need one paper book or an e-reader with no notifications, a timer that isn't your phone (a kitchen timer works), and a scrap of paper for tally marks." }),
-      el("div", { className: "callout" }, [
-        el("strong", { text: "Your tweak" }),
-        el("span", { text: arch.tweak })
-      ]),
-      list,
-      el("p", { className: "drill__close", text: "Three days won't rebuild your focus. They will show you that you can still do this, and give you a baseline to build on." })
+      el("h3", { text: "Your free 3-day starter" }),
+      el("p", { className: "muted", text: "A paper book, a kitchen timer, a scrap of paper. That's it." }),
+      list
     ]);
   }
 
@@ -393,34 +394,46 @@
   }
 
   function buildOffer(arch, key) {
-    var items = [
-      ["Progressive timed sprints.", " Your starter goes from 10 to 20 minutes. The protocol keeps building a few minutes at a time until you're reading in long, steady blocks."],
-      ["Active recall checks.", " The one-line recaps you start tonight grow into short written summaries, so you stop rereading and start keeping what you read."],
-      ["Phone-friction habits.", " Putting the phone in another room is step one. The protocol adds simple setups that keep it out of reach without relying on willpower."],
-      ["Low-energy book picks.", " A way to choose what to read on tired days, so one bad day doesn't end the streak."]
+    var outcomes = [
+      ["Less rereading.", "Recall checks train you to keep it the first time."],
+      ["Fewer automatic phone grabs.", "Friction habits turn the reflex into a choice."],
+      ["Longer, steadier sessions.", "Timed sprints grow from 15 minutes to real reading blocks."],
+      ["Reading on tired days too.", "Low-energy book picks keep the streak alive."]
     ];
-    var ul = el("ul");
-    for (var i = 0; i < items.length; i++) {
-      var li = el("li");
-      li.appendChild(el("strong", { text: items[i][0] }));
-      li.appendChild(document.createTextNode(items[i][1]));
-      ul.appendChild(li);
+    var ul = el("ul", { className: "offer__outcomes" });
+    for (var i = 0; i < outcomes.length; i++) {
+      ul.appendChild(el("li", null, [
+        el("strong", { text: outcomes[i][0] }),
+        el("span", { text: " " + outcomes[i][1] })
+      ]));
     }
 
-    var micro = "Secure checkout through " + CONFIG.CHECKOUT_PLATFORM_NAME + ". Instant download after purchase.";
+    var goal = GOAL_SHORT[state.answers.goal];
+    var personal = goal
+      ? "You said you want to " + goal + ". This is the plan for it."
+      : "Built for " + arch.name + ".";
+
+    var micro = "Secure checkout through " + CONFIG.CHECKOUT_PLATFORM_NAME + ".";
     if (CONFIG.REFUND_NOTE) micro += " " + CONFIG.REFUND_NOTE;
 
     return el("div", { className: "result-block result-step", id: "results-offer" }, [
       el("section", { className: "offer", "aria-labelledby": "offer-title" }, [
         el("p", { className: "eyebrow", text: "Step 3. Keep going" }),
         el("h3", { id: "offer-title", text: "The 21-Day Reading & Focus Drill Protocol" }),
-        el("p", { className: "offer__lead", text: "The 3-day starter shows you where you are. The 21-day workbook picks up where it ends, with one short drill a day for three weeks: break the reflex, build stamina, then read deep." }),
+        el("p", { className: "offer__lead", text: "Three days shows you it's possible. Twenty-one days makes it stick." }),
+        el("p", { className: "offer__subhead", text: "What changes over 21 days" }),
         ul,
-        el("p", { className: "offer__personal", text: "Built with patterns like " + arch.name + " in mind." }),
-        CONFIG.PRICE_LABEL ? el("p", { className: "offer__price", text: CONFIG.PRICE_LABEL }) : null,
-        el("a", { className: "btn btn--primary btn--lg", href: buildCheckoutUrl(key), id: "checkout-link", text: "Get the 21-Day Protocol" }),
-        el("p", { className: "offer__micro", text: micro }),
-        el("p", { className: "offer__note", text: "PushToRead is a self-paced reading and focus workbook. It isn't medical, psychological, or clinical care, and it can't diagnose or treat attention conditions like ADHD. If you're worried about your attention or your mood, talk to a qualified professional." })
+        el("p", { className: "offer__includes", text: "21 daily drills · Tracking pages · Printable workbook" }),
+        el("p", { className: "offer__personal", text: personal }),
+        el("div", { className: "offer__buy" }, [
+          CONFIG.PRICE_LABEL ? el("p", { className: "offer__price" }, [
+            el("span", { className: "offer__amount", text: CONFIG.PRICE_LABEL }),
+            el("span", { className: "offer__terms", text: "One-time · Instant download" })
+          ]) : null,
+          el("a", { className: "btn btn--primary btn--lg offer__cta", href: buildCheckoutUrl(key), id: "checkout-link", text: "Get the 21-Day Protocol" }),
+          el("p", { className: "offer__micro", text: micro })
+        ]),
+        el("p", { className: "offer__note", text: "A self-paced reading and focus workbook, not medical or clinical care." })
       ])
     ]);
   }
@@ -430,11 +443,6 @@
     var arch = ARCHETYPES[result.key];
     var resultsSection = $("results-view");
     var rm = $("results-mount");
-
-    var personal = el("div", { className: "personal" }, [
-      GOAL_LINES[state.answers.goal] ? el("p", { text: GOAL_LINES[state.answers.goal] }) : null,
-      TIME_TIPS[state.answers.time] ? el("p", { text: TIME_TIPS[state.answers.time] }) : null
-    ]);
 
     var retake = el("button", { type: "button", className: "linklike", id: "btn-retake", text: "Retake the diagnostic" });
     retake.addEventListener("click", retakeQuiz);
@@ -447,15 +455,11 @@
       el("h2", { id: "results-title", tabindex: "-1", text: arch.name }),
       el("p", { className: "results__tagline", text: arch.tagline }),
       buildMeter(result),
-      el("div", { className: "result-block" }, [
-        el("h3", { text: "What's pulling you off the page" }),
-        el("p", { text: arch.body }),
-        personal
-      ])
+      el("p", { className: "results__body", text: arch.body })
     ]));
 
     // Step 2. Free 3-day starter drill
-    rm.appendChild(buildDrill(arch));
+    rm.appendChild(buildDrill());
 
     // Step 3. Full 21-day protocol offer
     rm.appendChild(buildOffer(arch, result.key));
