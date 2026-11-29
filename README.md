@@ -13,6 +13,17 @@ CNAME        Custom domain for GitHub Pages
 README.md    This file
 ```
 
+## Brand images
+
+Put two files in an `assets` folder. Names must match exactly, all lowercase.
+
+```
+assets/logo.png            Stacked emblem, shown in the top bar (square works best)
+assets/header-banner.png   Wide lockup (transparent background), shown as the masthead strip
+```
+
+If either file is missing, the site shows a styled text wordmark in its place, so nothing looks broken. To use JPG files instead, change the two `src` values in `index.html`.
+
 ## Run locally
 
 ```

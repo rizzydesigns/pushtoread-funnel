@@ -296,6 +296,7 @@
     }
     state.started = true;
     saveState();
+    hideIntro();
     quizCard.hidden = false;
     renderStep(true);
     scrollToEl(quizCard);
@@ -366,14 +367,19 @@
 
   function buildOffer(arch, key) {
     var items = [
-      "Week 1. Break the reflex. Drills that loosen the pull of the feed and make reading the easy default.",
-      "Week 2. Build stamina. Sessions that grow from 15 to 30 minutes, with recall checks so the reading sticks.",
-      "Week 3. Read deep. Longer sessions, harder texts, and techniques for staying with dense material.",
-      "Daily tracking pages so you can see your progress on paper.",
-      "Printable workbook. Use it with any book you choose."
+      ["Progressive timed sprints.", " Short sessions that grow a few minutes at a time, from 15 minutes up to long, steady blocks."],
+      ["Active recall checks.", " Quick written recaps after each session so the reading sticks."],
+      ["Phone friction habits.", " Simple setups that keep the phone out of reach while you read."],
+      ["Low energy book picks.", " A way to choose what to read on tired days so one bad day doesn't end the streak."],
+      ["Three weeks, one clear path.", " Break the reflex, build stamina, then read deep. Daily tracking pages included."]
     ];
     var ul = el("ul");
-    for (var i = 0; i < items.length; i++) ul.appendChild(el("li", { text: items[i] }));
+    for (var i = 0; i < items.length; i++) {
+      var li = el("li");
+      li.appendChild(el("strong", { text: items[i][0] }));
+      li.appendChild(document.createTextNode(items[i][1]));
+      ul.appendChild(li);
+    }
 
     var micro = "Secure checkout through " + CONFIG.CHECKOUT_PLATFORM_NAME + ". Instant download after purchase.";
     if (CONFIG.REFUND_NOTE) micro += " " + CONFIG.REFUND_NOTE;
@@ -430,6 +436,7 @@
     ]));
 
     quizCard.hidden = true;
+    hideIntro();
     resultsSection.hidden = false;
     scrollToEl(resultsSection);
     if (moveFocus) focusEl($("results-title"));
@@ -584,8 +591,30 @@
     });
   }
 
+  /* ========== BRAND IMAGE FALLBACKS ==========
+     If assets/logo.jpg or assets/header-banner.jpg is missing,
+     show the styled text wordmark instead of a broken image. */
+  function setupImageFallbacks() {
+    var imgs = document.querySelectorAll("img[data-fallback]");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        var wrap = img.closest ? img.closest("[data-brand]") : img.parentNode;
+        if (!wrap) return;
+        var fail = function () { wrap.classList.add("is-fallback"); };
+        if (img.complete && img.naturalWidth === 0) fail();
+        else img.addEventListener("error", fail);
+      })(imgs[i]);
+    }
+  }
+
+  function hideIntro() {
+    var intro = $("quiz-intro");
+    if (intro) intro.hidden = true;
+  }
+
   /* ========== INIT ========== */
   function init() {
+    setupImageFallbacks();
     quizCard = $("quiz-card");
     questionForm = $("question-form");
     emailForm = $("email-form");
@@ -616,6 +645,7 @@
     if (state.completed) {
       showResults(false);
     } else if (state.started) {
+      hideIntro();
       quizCard.hidden = false;
       renderStep(false);
     }

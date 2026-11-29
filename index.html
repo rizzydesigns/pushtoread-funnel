@@ -5,93 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- When EMAIL_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
-  <title>PushToRead | Rebuild your reading focus</title>
-  <meta name="description" content="A two minute reading focus diagnostic for adults whose attention has been shredded by short video feeds. Get your reader profile and a free 3 day starter drill.">
+  <title>PushToRead | Get your reading focus back</title>
+  <meta name="description" content="A 60 second reading focus diagnostic for adults whose attention has been pulled apart by short video feeds. Get your reader profile and a free 3 day starter drill.">
   <link rel="canonical" href="https://pushtoread.com/">
-  <meta name="theme-color" content="#F7F3EC">
+  <meta name="theme-color" content="#141210">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pushtoread.com/">
-  <meta property="og:title" content="PushToRead | Rebuild your reading focus">
-  <meta property="og:description" content="A two minute diagnostic for adults whose reading focus has been shredded by short video feeds. Get your reader profile and a free 3 day starter drill.">
+  <meta property="og:title" content="PushToRead | Get your reading focus back">
+  <meta property="og:description" content="A 60 second focus diagnostic, a free 3 day starter drill, and a 21 day protocol for rebuilding reading stamina.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PushToRead | Rebuild your reading focus">
-  <meta name="twitter:description" content="A two minute diagnostic and a free 3 day reading drill you can start tonight.">
+  <meta name="twitter:title" content="PushToRead | Get your reading focus back">
+  <meta name="twitter:description" content="A 60 second focus diagnostic and a free 3 day reading drill you can start tonight.">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F5D50'/%3E%3Cpath d='M7 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z M16 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z' fill='%23F7F3EC'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235E1924'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23B68D4C'%3ETO%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <!-- Analytics: add a privacy friendly analytics script here later if you want one. -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container container--wide site-header__inner">
-      <a class="wordmark" href="#top" aria-label="PushToRead home">
-        <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="7"></rect>
-          <path d="M7 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z M16 10c3-1.4 6-1.4 9 0v13c-3-1.4-6-1.4-9 0z"></path>
-        </svg>
-        <span>PushToRead</span>
+  <header class="topbar">
+    <div class="container container--wide topbar__inner">
+      <a class="brand" href="#top" data-brand>
+        <img class="brand__logo" src="assets/logo.png" alt="PushToRead" width="56" height="56" data-fallback>
+        <span class="brand__text" aria-hidden="true">Push<span class="brand__to">To</span>Read</span>
       </a>
-      <a class="site-header__link" href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
+      <a class="topbar__link" href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
     </div>
   </header>
+
+  <div class="masthead" data-brand>
+    <img class="masthead__img" src="assets/header-banner.png" alt="" width="1400" height="271" data-fallback>
+    <p class="masthead__text" aria-hidden="true">PUSH <span>TO</span> READ</p>
+  </div>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container">
         <p class="eyebrow">Reading focus diagnostic</p>
-        <h1 id="hero-title">Your attention isn't broken. It's been trained.</h1>
-        <p class="hero__sub">Short video feeds teach your brain to expect something new every few seconds. A book can't compete with that. The good news is that focus responds to practice. Take the two minute diagnostic and get a free 3 day drill you can start tonight.</p>
-        <button type="button" class="btn btn--primary js-start">Start the diagnostic</button>
-        <p class="hero__note">6 questions. About two minutes. Free.</p>
+        <h1 id="hero-title">Get your reading focus back from the feed.</h1>
+        <p class="hero__sub">Short video trains your brain to skim, switch, and check. Reading asks for the opposite. Take the 60 second focus diagnostic to see what's pulling you off the page, get a free 3 day starter drill on the spot, and keep going with the full 21 day drill protocol when you're ready.</p>
+        <div class="hero__ctas">
+          <button type="button" class="btn btn--primary js-start">Take the 60 second focus diagnostic</button>
+          <a class="btn btn--ghost" href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a>
+        </div>
+        <p class="hero__note">6 questions. About a minute. Free.</p>
       </div>
     </section>
 
-    <section class="section" id="problem" aria-labelledby="problem-title">
+    <section class="section section--cream" id="why" aria-labelledby="why-title">
       <div class="container container--wide">
-        <h2 id="problem-title">Why books feel harder than they used to</h2>
+        <p class="eyebrow">Why focus breaks</p>
+        <h2 id="why-title">Your feed is a training program. You just never signed up for it.</h2>
         <div class="cards">
           <article class="card">
-            <h3>Feeds reward switching</h3>
-            <p>Every swipe brings something new. Your brain learns that the next hit is one flick away, so staying on one page starts to feel like effort.</p>
+            <p class="card__num">01</p>
+            <h3>It trains skimming</h3>
+            <p>Captions, headlines, and clips teach your eyes to grab the point and move on. On a real page, that habit turns into reading the same paragraph three times.</p>
           </article>
           <article class="card">
-            <h3>Skimming becomes the default</h3>
-            <p>When you read in fragments all day, your eyes learn to hunt for the point and move on. Then a novel feels slow, and you reread the same paragraph three times.</p>
+            <p class="card__num">02</p>
+            <h3>It trains instant novelty</h3>
+            <p>A new video every few seconds sets a fast pace. A chapter can't match it, so a quiet page starts to feel slow, even when the book is good.</p>
           </article>
           <article class="card">
-            <h3>Stamina fades without use</h3>
-            <p>Long reading is a skill you build by doing it. Stop doing it for a while and it gets rusty. Rusty is not gone.</p>
+            <p class="card__num">03</p>
+            <h3>It trains constant checking</h3>
+            <p>Pick up the phone enough times and your hand starts doing it on its own. Every check breaks the thread you were building on the page.</p>
           </article>
         </div>
-        <p class="section__close">This isn't a character flaw. It's a habit loop, and habit loops respond to practice.</p>
+        <div class="mechanism">
+          <h3>Drills retrain it the other way.</h3>
+          <p>The same thing that broke your focus can rebuild it: practice. Short timed sessions that grow a little each day, quick recall checks so the reading sticks, and small changes that put distance between you and your phone. Nothing dramatic. Just steady reps.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tint" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <h2 id="how-title">How the diagnostic works</h2>
-        <ol class="steps">
-          <li>
-            <h3>Answer six questions</h3>
-            <p>About your reading stamina, your phone habits, and your hardest time of day.</p>
-          </li>
-          <li>
-            <h3>Get your reader profile</h3>
-            <p>See which pattern is getting in your way and what to work on first.</p>
-          </li>
-          <li>
-            <h3>Start the free drill tonight</h3>
-            <p>A 3 day starter drill shows up right on your results. No download needed.</p>
-          </li>
-        </ol>
-        <button type="button" class="btn btn--ghost js-start">Start the diagnostic</button>
+    <section class="section section--ink" id="protocol" aria-labelledby="protocol-title">
+      <div class="container container--wide">
+        <p class="eyebrow eyebrow--brass">The full program</p>
+        <h2 id="protocol-title">What's inside the 21 Day Reading &amp; Focus Drill Protocol</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>Progressive timed sprints</h3>
+            <p>Start with short sessions and add a few minutes at a time. By week three you're reading in long, steady blocks.</p>
+          </div>
+          <div class="feature">
+            <h3>Active recall checks</h3>
+            <p>Quick written recaps after each session, so you stop rereading and start keeping what you read.</p>
+          </div>
+          <div class="feature">
+            <h3>Phone friction habits</h3>
+            <p>Simple setups that make the phone harder to reach while you read, so you aren't relying on willpower alone.</p>
+          </div>
+          <div class="feature">
+            <h3>Low energy book picks</h3>
+            <p>A way to choose what to read on tired days, so a bad day doesn't end the streak.</p>
+          </div>
+        </div>
+        <p class="protocol__note">A self paced reading and focus workbook. It isn't medical, psychological, or clinical care.</p>
+        <button type="button" class="btn btn--brass js-start">Start with the free diagnostic</button>
       </div>
     </section>
 
@@ -100,6 +118,13 @@
         <noscript>
           <p class="card">The diagnostic needs JavaScript. You can still read the newsletter at <a href="https://pushtoread.substack.com">pushtoread.substack.com</a>.</p>
         </noscript>
+
+        <div class="quiz-intro" id="quiz-intro">
+          <p class="eyebrow">The diagnostic</p>
+          <h2>Six questions. One minute. A plan for tonight.</h2>
+          <p class="muted">Answer honestly. There are no wrong answers, only a clearer starting point.</p>
+          <button type="button" class="btn btn--primary js-start">Take the 60 second focus diagnostic</button>
+        </div>
 
         <div class="quiz-card" id="quiz-card" hidden>
           <div class="progress">
@@ -156,8 +181,8 @@
 
   <footer class="site-footer">
     <div class="container container--wide">
-      <p>&copy; <span id="year">2026</span> PushToRead</p>
-      <p class="small">PushToRead offers self paced reading and focus practice. It is not medical, psychological, or clinical advice.</p>
+      <p class="site-footer__brand">Push<span>To</span>Read</p>
+      <p class="small">&copy; <span id="year">2026</span> PushToRead. A self paced reading and focus practice. Not medical, psychological, or clinical advice.</p>
       <p class="small"><a href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a></p>
     </div>
   </footer>
