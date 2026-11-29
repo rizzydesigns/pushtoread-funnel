@@ -4,7 +4,9 @@
   HOW TO CONFIGURE (edit the CONFIG object below)
   CHECKOUT_URL            Your Gumroad or Lemon Squeezy product link.
   CHECKOUT_PLATFORM_NAME  Shown under the buy button, for example "Gumroad".
-  PRICE_LABEL             For example "$19". Leave empty to hide the price.
+  PRICE_LABEL             Today's price, for example "$12". Leave empty to hide the price block.
+  VALUE_LABEL             Total value of everything included, for example "$70".
+  VALUE_ITEMS             The value stack shown on the offer card (name, detail, value).
   REFUND_NOTE             For example "14 day refund if it isn't for you." Leave empty to hide.
   EMAIL_WEBHOOK_URL       A POST endpoint that receives the email as JSON.
                           Leave empty for placeholder mode (nothing is sent).
@@ -18,7 +20,13 @@
   var CONFIG = {
     CHECKOUT_URL: "https://example.com/checkout-placeholder",
     CHECKOUT_PLATFORM_NAME: "our checkout partner",
-    PRICE_LABEL: "$24",
+    PRICE_LABEL: "$12",
+    VALUE_LABEL: "$70",
+    VALUE_ITEMS: [
+      { name: "21-Day Reading & Focus Drill Workbook", detail: "Daily drills, urge tallies, and active recall checks", value: "$29" },
+      { name: "Phone-Friction Setup & Low-Energy Rescue Guide", detail: "Environment setups and bad-day floor rules", value: "$19" },
+      { name: "Baseline Audit & Weekly / Day 21 Progress Trackers", detail: "Before-and-after proof of your focus", value: "$22" }
+    ],
     REFUND_NOTE: "",
     EMAIL_WEBHOOK_URL: "",
     NEWSLETTER_URL: "https://pushtoread.substack.com",
@@ -499,6 +507,21 @@
     }
   }
 
+  function buildValueStack() {
+    var list = el("ul", { className: "value-stack" });
+    var items = CONFIG.VALUE_ITEMS || [];
+    for (var i = 0; i < items.length; i++) {
+      list.appendChild(el("li", { className: "value-stack__item" }, [
+        el("div", { className: "value-stack__text" }, [
+          el("p", { className: "value-stack__name", text: items[i].name }),
+          el("p", { className: "value-stack__detail", text: items[i].detail })
+        ]),
+        el("p", { className: "value-stack__value", text: items[i].value + " value" })
+      ]));
+    }
+    return list;
+  }
+
   function buildOffer(arch, key) {
     var outcomes = [
       ["Less rereading.", "Recall checks train you to keep it the first time."],
@@ -519,7 +542,7 @@
       ? "You said you want to " + goal + ". This is the plan for it."
       : "Built for " + arch.name + ".";
 
-    var micro = "Secure checkout through " + CONFIG.CHECKOUT_PLATFORM_NAME + ".";
+    var micro = "Instant PDF download · One-time payment";
     if (CONFIG.REFUND_NOTE) micro += " " + CONFIG.REFUND_NOTE;
 
     return el("div", { className: "result-block result-step", id: "results-offer" }, [
@@ -529,17 +552,24 @@
         el("p", { className: "offer__lead", text: "Your result shows where you are. Twenty-one days of short drills rebuilds what the feed wore down." }),
         el("p", { className: "offer__subhead", text: "What changes over 21 days" }),
         ul,
-        el("p", { className: "offer__includes", text: "21 daily drills · Tracking pages · Printable workbook" }),
+        el("p", { className: "offer__subhead", text: "What you get" }),
+        buildValueStack(),
         el("p", { className: "offer__personal", text: personal }),
         el("div", { className: "offer__buy" }, [
-          CONFIG.PRICE_LABEL ? el("p", { className: "offer__price" }, [
-            el("span", { className: "offer__amount", text: CONFIG.PRICE_LABEL }),
-            el("span", { className: "offer__terms", text: "One-time · Instant download" })
+          CONFIG.PRICE_LABEL ? el("div", { className: "offer__price" }, [
+            CONFIG.VALUE_LABEL ? el("p", { className: "offer__value-line" }, [
+              el("span", { text: "Total value" }),
+              el("span", { className: "offer__value-amount", text: CONFIG.VALUE_LABEL })
+            ]) : null,
+            el("p", { className: "offer__today" }, [
+              el("span", { className: "offer__today-label", text: "Your price today" }),
+              el("span", { className: "offer__amount", text: CONFIG.PRICE_LABEL })
+            ])
           ]) : null,
           el("a", { className: "btn btn--primary btn--lg offer__cta", href: buildCheckoutUrl(key), id: "checkout-link", text: "Get the 21-Day Protocol" }),
           el("p", { className: "offer__micro", text: micro })
         ]),
-        el("p", { className: "offer__note", text: "A self-paced reading and focus workbook, not medical or clinical care." })
+        el("p", { className: "offer__note", text: "A self-paced reading and focus habit workbook, not medical, psychological, or clinical care." })
       ])
     ]);
   }
