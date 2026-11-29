@@ -166,11 +166,11 @@ p + p { margin-top: .9rem; }
   border-bottom: 3px double var(--brass);
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
-  padding: 22px var(--pad-r) 24px var(--pad-l);
+  padding: 16px var(--pad-r) 18px var(--pad-l);
 }
 .masthead__img {
-  width: 100%;
-  max-width: 760px;
+  width: 72%;
+  max-width: 440px;
   height: auto;
 }
 .masthead__text {
