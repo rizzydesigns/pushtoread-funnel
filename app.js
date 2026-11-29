@@ -50,7 +50,7 @@
     },
     {
       id: "feed",
-      legend: "On a typical day, how much time do you spend on short video or endless scroll feeds (Reels, TikTok, Shorts, and similar)?",
+      legend: "On a typical day, how much time do you spend on short-form video or endless-scroll feeds (Reels, TikTok, Shorts, and similar)?",
       options: [
         { value: "0", label: "Under 30 minutes" },
         { value: "1", label: "30 minutes to 1 hour" },
@@ -145,7 +145,7 @@
     {
       day: 3, title: "Stretch", time: "20 minutes",
       steps: [
-        "Two 10 minute blocks with a 2 minute break between them.",
+        "Two 10-minute blocks with a 2-minute break between them.",
         "During the break, look out a window or stretch. No phone.",
         "When you finish, write a short recap and your tally count.",
         "Look at all three days side by side. Fewer marks, more pages, or a clearer recap all count as progress."
@@ -340,8 +340,9 @@
       ]));
     }
 
-    return el("div", { className: "result-block" }, [
-      el("h3", { text: "Your free 3 day starter drill" }),
+    return el("div", { className: "result-block result-step", id: "results-drill" }, [
+      el("p", { className: "eyebrow", text: "Step 2. Start tonight" }),
+      el("h3", { text: "Your free 3-day starter drill" }),
       el("p", { text: "Start tonight. You need one paper book or an e-reader with no notifications, a timer that isn't your phone (a kitchen timer works), and a scrap of paper for tally marks." }),
       el("div", { className: "callout" }, [
         el("strong", { text: "Your tweak" }),
@@ -367,11 +368,10 @@
 
   function buildOffer(arch, key) {
     var items = [
-      ["Progressive timed sprints.", " Short sessions that grow a few minutes at a time, from 15 minutes up to long, steady blocks."],
-      ["Active recall checks.", " Quick written recaps after each session so the reading sticks."],
-      ["Phone friction habits.", " Simple setups that keep the phone out of reach while you read."],
-      ["Low energy book picks.", " A way to choose what to read on tired days so one bad day doesn't end the streak."],
-      ["Three weeks, one clear path.", " Break the reflex, build stamina, then read deep. Daily tracking pages included."]
+      ["Progressive timed sprints.", " Your starter goes from 10 to 20 minutes. The protocol keeps building a few minutes at a time until you're reading in long, steady blocks."],
+      ["Active recall checks.", " The one-line recaps you start tonight grow into short written summaries, so you stop rereading and start keeping what you read."],
+      ["Phone-friction habits.", " Putting the phone in another room is step one. The protocol adds simple setups that keep it out of reach without relying on willpower."],
+      ["Low-energy book picks.", " A way to choose what to read on tired days, so one bad day doesn't end the streak."]
     ];
     var ul = el("ul");
     for (var i = 0; i < items.length; i++) {
@@ -384,16 +384,17 @@
     var micro = "Secure checkout through " + CONFIG.CHECKOUT_PLATFORM_NAME + ". Instant download after purchase.";
     if (CONFIG.REFUND_NOTE) micro += " " + CONFIG.REFUND_NOTE;
 
-    return el("div", { className: "result-block" }, [
+    return el("div", { className: "result-block result-step", id: "results-offer" }, [
       el("section", { className: "offer", "aria-labelledby": "offer-title" }, [
-        el("p", { className: "eyebrow", text: "Ready to keep going?" }),
-        el("h3", { id: "offer-title", text: "The 21 Day Reading & Focus Drill Protocol" }),
-        el("p", { className: "offer__lead", text: "The starter drill shows you where you are. The 21 day protocol takes you somewhere. One short drill a day, three weeks, a clear progression." }),
+        el("p", { className: "eyebrow", text: "Step 3. Keep going" }),
+        el("h3", { id: "offer-title", text: "The 21-Day Reading & Focus Drill Protocol" }),
+        el("p", { className: "offer__lead", text: "The 3-day starter shows you where you are. The 21-day workbook picks up where it ends, with one short drill a day for three weeks: break the reflex, build stamina, then read deep." }),
         ul,
         el("p", { className: "offer__personal", text: "Built with patterns like " + arch.name + " in mind." }),
         CONFIG.PRICE_LABEL ? el("p", { className: "offer__price", text: CONFIG.PRICE_LABEL }) : null,
-        el("a", { className: "btn btn--primary btn--lg", href: buildCheckoutUrl(key), id: "checkout-link", text: "Get the 21 Day Protocol" }),
-        el("p", { className: "offer__micro", text: micro })
+        el("a", { className: "btn btn--primary btn--lg", href: buildCheckoutUrl(key), id: "checkout-link", text: "Get the 21-Day Protocol" }),
+        el("p", { className: "offer__micro", text: micro }),
+        el("p", { className: "offer__note", text: "PushToRead is a self-paced reading and focus workbook. It isn't medical, psychological, or clinical care, and it can't diagnose or treat attention conditions like ADHD. If you're worried about your attention or your mood, talk to a qualified professional." })
       ])
     ]);
   }
@@ -401,7 +402,7 @@
   function showResults(moveFocus) {
     var result = computeResult(state.answers);
     var arch = ARCHETYPES[result.key];
-    var resultsSection = $("results");
+    var resultsSection = $("results-view");
     var rm = $("results-mount");
 
     var personal = el("div", { className: "personal" }, [
@@ -413,30 +414,35 @@
     retake.addEventListener("click", retakeQuiz);
 
     rm.innerHTML = "";
-    rm.appendChild(el("p", { className: "eyebrow", text: "Your reader profile" }));
-    rm.appendChild(el("h2", { id: "results-title", tabindex: "-1", text: arch.name }));
-    rm.appendChild(el("p", { className: "results__tagline", text: arch.tagline }));
-    rm.appendChild(buildMeter(result));
-    rm.appendChild(el("div", { className: "result-block" }, [
-      el("h3", { text: "What's going on" }),
-      el("p", { text: arch.body }),
-      personal
-    ]));
-    rm.appendChild(buildDrill(arch));
-    rm.appendChild(el("div", { className: "result-block" }, [
-      el("div", { className: "expectations" }, [
-        el("h3", { text: "What this is, and what it isn't" }),
-        el("p", { text: "PushToRead is a self paced reading and focus workbook. It's practice, like learning an instrument. It isn't medical, psychological, or clinical advice, and it can't diagnose or treat attention conditions like ADHD. If you're worried about your attention or your mood, talk to a qualified professional." })
+
+    // Step 1. Diagnostic result and archetype
+    rm.appendChild(el("div", { className: "result-step", id: "results-profile" }, [
+      el("p", { className: "eyebrow", text: "Step 1. Your result" }),
+      el("h2", { id: "results-title", tabindex: "-1", text: arch.name }),
+      el("p", { className: "results__tagline", text: arch.tagline }),
+      buildMeter(result),
+      el("div", { className: "result-block" }, [
+        el("h3", { text: "What's pulling you off the page" }),
+        el("p", { text: arch.body }),
+        personal
       ])
     ]));
+
+    // Step 2. Free 3-day starter drill
+    rm.appendChild(buildDrill(arch));
+
+    // Step 3. Full 21-day protocol offer
     rm.appendChild(buildOffer(arch, result.key));
+
     rm.appendChild(el("p", { className: "results__links" }, [
       retake,
       el("a", { href: CONFIG.NEWSLETTER_URL, rel: "noopener", text: "Read the newsletter" })
     ]));
 
+    // Dedicated view: hide the quiz section so results sit right under the banner.
     quizCard.hidden = true;
     hideIntro();
+    $("quiz").hidden = true;
     resultsSection.hidden = false;
     scrollToEl(resultsSection);
     if (moveFocus) focusEl($("results-title"));
@@ -445,8 +451,9 @@
   function retakeQuiz() {
     state = freshState();
     safeRemove("sessionStorage", CONFIG.STORAGE_KEY);
-    $("results").hidden = true;
+    $("results-view").hidden = true;
     $("results-mount").innerHTML = "";
+    $("quiz").hidden = false;
     $("email").value = "";
     $("newsletter").checked = false;
     $("company").value = "";
@@ -582,7 +589,7 @@
     });
 
     // Drill checkboxes live inside results, which are re-rendered, so delegate.
-    $("results").addEventListener("change", function (e) {
+    $("results-view").addEventListener("change", function (e) {
       var t = e.target;
       if (t && t.type === "checkbox" && t.getAttribute("data-day")) {
         drillDone[t.getAttribute("data-day")] = t.checked;
