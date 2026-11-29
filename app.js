@@ -813,14 +813,17 @@
       $("email-note").textContent = "Your reader profile and first move appear right here on the next screen. We'll also email you a copy so you can find it later.";
     }
 
-    if (state.completed) {
-      showResults(false);
-    } else if (state.started) {
-      setFocused(true);
-      showIntro();
-      quizCard.hidden = false;
-      renderStep(false);
+    // Every page load starts on the landing view. Saved progress stays in
+    // the background and only comes back when the visitor taps a
+    // "Take the 60-second focus diagnostic" button (see startQuiz).
+    setFocused(false);
+    if ("scrollRestoration" in history) {
+      try { history.scrollRestoration = "manual"; } catch (e) { /* ignore */ }
     }
+    if (window.location.hash) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+    }
+    window.scrollTo(0, 0);
   }
 
   if (document.readyState === "loading") {
