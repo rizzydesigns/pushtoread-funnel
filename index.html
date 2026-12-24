@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- When EMAIL_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
+  <!-- When WAITLIST_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
-  <title>PushToRead | Get your reading focus back</title>
-  <meta name="description" content="A 60-second reading focus diagnostic for adults whose attention has been pulled apart by short-form video feeds. Get your reader profile and a first move you can try tonight.">
+  <title>PushToRead | Lock your feed until you read</title>
+  <meta name="description" content="PushToRead is an iPhone app that pauses your distracting apps until you finish today's reading. Hit your timer or page goal, and your feed unlocks.">
   <link rel="canonical" href="https://pushtoread.com/">
-  <meta name="theme-color" content="#141210">
+  <meta name="theme-color" content="#F5F2EB">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pushtoread.com/">
-  <meta property="og:title" content="PushToRead | Get your reading focus back">
-  <meta property="og:description" content="A 60-second focus diagnostic and a 21-day drill protocol for rebuilding reading stamina.">
+  <meta property="og:title" content="PushToRead | Lock your feed until you read">
+  <meta property="og:description" content="An iPhone app that pauses your distracting apps until you finish today's reading.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PushToRead | Get your reading focus back">
-  <meta name="twitter:description" content="A 60-second focus diagnostic that shows what's pulling you off the page.">
+  <meta name="twitter:title" content="PushToRead | Lock your feed until you read">
+  <meta name="twitter:description" content="An iPhone app that pauses your distracting apps until you finish today's reading.">
 
   <!-- Favicons. All files live in the repo root, next to index.html. -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -27,183 +27,210 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=30">
-  <!-- Analytics: add a privacy-friendly analytics script here later if you want one. -->
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container container--wide topbar__inner">
-      <a class="brand" href="#top" data-brand>
-        <img class="brand__logo" src="logo.png" alt="PushToRead" width="56" height="56" data-fallback>
-        <span class="brand__text" aria-hidden="true">Push<span class="brand__to">To</span>Read</span>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#top" aria-label="PushToRead home">
+        <img class="nav__logo" src="logo.png" alt="PushToRead" width="48" height="48">
       </a>
-      <a class="topbar__link" href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
+
+      <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
+        <a class="nav__cta" href="#waitlist">Get Early Access</a>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">iOS reading &amp; focus app</p>
+          <h1 id="hero-title">Lock your feed until you read.</h1>
+          <p class="hero__sub">PushToRead pauses your distracting apps every day until you hit your reading timer or page target. Read first. Scroll later.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#waitlist">Get Early Access</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero__note">Coming to iPhone · Free to join the waitlist</p>
+        </div>
+
+        <div class="hero__device">
+          <!-- To show a real screenshot, upload it as assets/app-screenshot.png (portrait, about 1179 × 2556). -->
+          <div class="phone" data-screenshot>
+            <div class="phone__screen">
+              <img class="phone__img" src="assets/app-screenshot.png" alt="PushToRead app showing an active reading session" width="1179" height="2556">
+              <div class="mock" aria-hidden="true">
+                <div class="mock__status"><span>9:41</span><span class="mock__island"></span><span class="mock__icons"></span></div>
+                <p class="mock__label">Today's reading</p>
+                <div class="mock__ring">
+                  <svg viewBox="0 0 120 120" focusable="false">
+                    <circle class="mock__ring-track" cx="60" cy="60" r="52"></circle>
+                    <circle class="mock__ring-fill" cx="60" cy="60" r="52"></circle>
+                  </svg>
+                  <div class="mock__time"><strong>12:48</strong><span>of 20 min</span></div>
+                </div>
+                <p class="mock__pages">14 of 20 pages</p>
+                <div class="mock__locked">
+                  <p class="mock__locked-title">Paused until you finish</p>
+                  <div class="mock__apps">
+                    <span class="mock__app"></span><span class="mock__app"></span><span class="mock__app"></span><span class="mock__app"></span>
+                  </div>
+                </div>
+                <span class="mock__button">Keep reading</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How it works -->
+    <section class="section section--cream" id="how" aria-labelledby="how-title">
       <div class="container">
-        <p class="eyebrow">Reading focus diagnostic</p>
-        <h1 id="hero-title">Your focus is bad. See how bad it is.</h1>
-        <p class="hero__sub"><span class="hero__sub-line">Scrolling feeds brain rot.</span> <span class="hero__sub-line">Reading trains your focus muscles.</span> <span class="hero__sub-line hero__sub-line--cta">Check your score in 60 seconds.</span></p>
-        <div class="hero__ctas">
-          <button type="button" class="btn btn--primary js-start">Take the 60-second focus diagnostic</button>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps. No willpower required.</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Set your daily target</h3>
+            <p>Pick a reading timer, a page count, or both. Ten minutes counts. So does twenty pages.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Pause your distracting apps</h3>
+            <p>Choose the apps that eat your time. PushToRead uses Apple's Screen Time controls to pause them until you've read.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Read to unlock</h3>
+            <p>Hit your target and your apps come back for the rest of the day. Miss it and they stay paused.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. App and widget showcase -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built to get you reading, not scrolling.</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="feature__art feature__art--timer" aria-hidden="true">
+              <svg viewBox="0 0 120 120" focusable="false">
+                <circle class="art-ring-track" cx="60" cy="60" r="44"></circle>
+                <circle class="art-ring-fill" cx="60" cy="60" r="44"></circle>
+              </svg>
+              <span class="art-ring-time">18:20</span>
+            </div>
+            <h3>Active Reading Timer</h3>
+            <p>Start a session and the timer runs while you read. Your apps unlock the moment you hit today's goal.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__art feature__art--widget" aria-hidden="true">
+              <div class="art-widget">
+                <span class="art-widget__label">Streak</span>
+                <span class="art-widget__num">12</span>
+                <span class="art-widget__sub">days</span>
+              </div>
+              <div class="art-widget art-widget--small">
+                <span class="art-widget__label">Today</span>
+                <span class="art-widget__num art-widget__num--sm">8/20</span>
+                <span class="art-widget__sub">pages</span>
+              </div>
+            </div>
+            <h3>Home Screen Widgets</h3>
+            <p>See today's progress and your streak every time you unlock your phone. A nudge before you reach for the feed.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__art feature__art--log" aria-hidden="true">
+              <div class="art-bars">
+                <span class="art-bar art-bar--1"></span><span class="art-bar art-bar--2"></span><span class="art-bar art-bar--3"></span><span class="art-bar art-bar--4"></span><span class="art-bar art-bar--5"></span><span class="art-bar art-bar--6"></span><span class="art-bar art-bar--7"></span>
+              </div>
+              <div class="art-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            </div>
+            <h3>Reading Streaks &amp; Page Log</h3>
+            <p>Log your pages and watch the days stack up. Proof that you're reading again, not just meaning to.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Privacy strip -->
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="container privacy__inner">
+        <div class="privacy__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M24 4 8 10v12c0 10.5 6.8 18.9 16 22 9.2-3.1 16-11.5 16-22V10L24 4Z"></path><path class="privacy__check" d="m17 24 5 5 9-10"></path></svg>
+        </div>
+        <div>
+          <p class="eyebrow eyebrow--light">Privacy &amp; on-device trust</p>
+          <h2 id="privacy-title">Your screen time stays on your phone.</h2>
+          <p class="privacy__text">PushToRead uses Apple's Screen Time and Family Controls on your device. Which apps you pause and how you use them stays on your iPhone. We never sell it, and we never share it.</p>
+          <a class="privacy__link" href="privacy.html">Read the privacy policy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Waitlist -->
+    <section class="section waitlist" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="container waitlist__inner">
+        <img class="waitlist__banner" src="header-banner.png" alt="" width="1400" height="271">
+        <p class="eyebrow eyebrow--center">Early access</p>
+        <h2 id="waitlist-title">Be first to lock your feed.</h2>
+        <p class="waitlist__sub">Join the waitlist and we'll email you when PushToRead is ready for iPhone.</p>
+
+        <form class="waitlist__form" id="waitlist-form" novalidate>
+          <div class="waitlist__row">
+            <label class="visually-hidden" for="waitlist-email">Email address</label>
+            <input type="email" id="waitlist-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="waitlist-error">
+            <button type="submit" class="btn btn--primary" id="waitlist-submit">Get Early Access</button>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="waitlist-company">Company</label>
+            <input type="text" id="waitlist-company" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="waitlist__error" id="waitlist-error" hidden>Please enter a valid email address.</p>
+          <p class="waitlist__fine">No spam. One email when the app is ready, plus the occasional update. Unsubscribe anytime.</p>
+        </form>
+
+        <div class="waitlist__done" id="waitlist-done" hidden tabindex="-1">
+          <p class="waitlist__done-title">You're on the list.</p>
+          <p>We'll email you as soon as PushToRead is ready. Until then, the newsletter is the best place to follow along.</p>
           <a class="btn btn--ghost" href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a>
         </div>
-        <p class="hero__note">6 questions · About a minute · Free</p>
       </div>
-    </section>
-
-    <section class="section section--cream" id="why" aria-labelledby="why-title">
-      <div class="container container--wide">
-        <p class="eyebrow">Why focus breaks</p>
-        <h2 id="why-title">Your feed is a training program. You just never signed up for it.</h2>
-        <div class="cards">
-          <article class="card">
-            <p class="card__num">01</p>
-            <h3>It trains skimming</h3>
-            <p>Captions, headlines, and clips teach your eyes to grab the point and move on. On a real page, that habit turns into reading the same paragraph three times.</p>
-          </article>
-          <article class="card">
-            <p class="card__num">02</p>
-            <h3>It trains instant novelty</h3>
-            <p>A new video every few seconds sets a fast pace. A chapter can't match it, so a quiet page starts to feel slow, even when the book is good.</p>
-          </article>
-          <article class="card">
-            <p class="card__num">03</p>
-            <h3>It trains constant checking</h3>
-            <p>Pick up the phone enough times and your hand starts doing it on its own. Every check breaks the thread you were building on the page.</p>
-          </article>
-        </div>
-        <div class="mechanism">
-          <h3>Drills retrain it the other way.</h3>
-          <p>The same thing that broke your focus can rebuild it: practice. Short timed sessions that grow a little each day, quick recall checks so the reading sticks, and small changes that put distance between you and your phone. Nothing dramatic. Just steady reps.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--ink" id="protocol" aria-labelledby="protocol-title">
-      <div class="container container--wide">
-        <p class="eyebrow eyebrow--brass">The full program</p>
-        <h2 id="protocol-title">What's inside the 21-Day Reading &amp; Focus Drill Protocol</h2>
-        <div class="features">
-          <div class="feature">
-            <h3>Three weeks, one clear progression</h3>
-            <p>Each week builds on the last.</p>
-            <ol class="feature__weeks">
-              <li><span>Week 1</span> Break the phone reflex</li>
-              <li><span>Week 2</span> Build steady reading stamina</li>
-              <li><span>Week 3</span> Train longer, uninterrupted focus blocks</li>
-            </ol>
-          </div>
-          <div class="feature">
-            <h3>One-page daily drills</h3>
-            <p>A before, during, and after routine. Tally urges, don't fight them.</p>
-          </div>
-          <div class="feature">
-            <h3>Active recall checks</h3>
-            <p>Quick recaps so the reading sticks.</p>
-          </div>
-          <div class="feature">
-            <h3>Phone rules, tired-day options, and trackers</h3>
-            <p>Phone setups, tired-day picks, and weekly check&#8209;ins through Day 21.</p>
-          </div>
-        </div>
-        <p class="protocol__note">A self-paced reading and focus workbook. It isn't medical, psychological, or clinical care.</p>
-        <button type="button" class="btn btn--brass js-start">Take the 60-second focus diagnostic</button>
-      </div>
-    </section>
-
-    <div class="divider" data-brand aria-hidden="true">
-      <span class="divider__line"></span>
-      <img class="divider__img" src="header-banner.png" alt="" width="1400" height="271" data-fallback>
-      <p class="divider__text">PUSH <span>TO</span> READ</p>
-      <span class="divider__line"></span>
-    </div>
-
-    <nav class="focus-bar container" id="focus-bar" aria-label="Diagnostic navigation">
-      <button type="button" class="focus-bar__btn" id="btn-overview">&larr; Back to overview</button>
-      <button type="button" class="focus-bar__btn" id="btn-restart">Restart the diagnostic</button>
-    </nav>
-
-    <section class="section" id="quiz" aria-label="Reading focus diagnostic">
-      <div class="container">
-        <noscript>
-          <p class="card">The diagnostic needs JavaScript. You can still read the newsletter at <a href="https://pushtoread.substack.com">pushtoread.substack.com</a>.</p>
-        </noscript>
-
-        <div class="quiz-intro" id="quiz-intro">
-          <p class="eyebrow">The diagnostic</p>
-          <h2>Six questions. One minute.</h2>
-          <p class="muted">Answer honestly. There are no wrong answers, only a clearer starting point.</p>
-        </div>
-
-        <div class="quiz-card" id="quiz-card" hidden>
-          <div class="progress">
-            <p class="progress__label" id="progress-label">Question 1 of 6</p>
-            <div class="progress__track" id="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-labelledby="progress-label">
-              <div class="progress__fill" id="progress-fill"></div>
-            </div>
-          </div>
-          <p class="visually-hidden" id="quiz-live" aria-live="polite"></p>
-
-          <form id="question-form" novalidate>
-            <div id="question-mount"></div>
-            <div class="quiz-nav">
-              <button type="button" class="btn btn--ghost" id="btn-back">Back</button>
-              <button type="submit" class="btn btn--primary" id="btn-next" disabled>Next</button>
-            </div>
-          </form>
-
-          <form id="email-form" novalidate hidden>
-            <h2 class="quiz-q" id="email-title" tabindex="-1">One last step</h2>
-            <p class="muted" id="email-note">Your reader profile and first move appear right here on the next screen.</p>
-
-            <div class="field">
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
-              <p class="field-error" id="email-error" hidden>Please enter a valid email so we can send your drill.</p>
-            </div>
-
-            <div class="hp" aria-hidden="true">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
-            </div>
-
-            <label class="check">
-              <input type="checkbox" id="newsletter" name="newsletter">
-              <span>Also send me the PushToRead newsletter. Unsubscribe anytime.</span>
-            </label>
-
-            <p class="small muted">No spam. We never sell your email.</p>
-
-            <div class="quiz-nav">
-              <button type="button" class="btn btn--ghost" id="btn-email-back">Back</button>
-              <button type="submit" class="btn btn--primary" id="btn-email">Show my results</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="section results" id="results-view" aria-labelledby="results-title" hidden>
-      <div class="container" id="results-mount"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container container--wide site-footer__inner">
-      <div class="site-footer__main">
-        <p class="site-footer__brand">Push<span>To</span>Read</p>
-        <p class="small">&copy; <span id="year">2026</span> PushToRead. A self-paced reading and focus practice. Not medical, psychological, or clinical advice.</p>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__name">Push<span>To</span>Read</p>
+        <p class="footer__copy">&copy; <span id="year">2026</span> PushToRead. iPhone is a trademark of Apple Inc.</p>
       </div>
-      <p class="site-footer__links small"><a href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a></p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="app.js?v=30" defer></script>
+  <script src="app.js?v=40" defer></script>
 </body>
 </html>
