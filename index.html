@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,6 +103,34 @@
       </div>
     </section>
 
+    <!-- Onboarding -->
+    <section class="section section--oat onboard" id="setup" aria-labelledby="setup-title">
+      <div class="container">
+        <div class="onboard__head">
+          <p class="eyebrow eyebrow--center">Setup</p>
+          <h2 id="setup-title">Set up in 30 seconds.</h2>
+          <p class="section__lead">Two quick questions build your reading plan. Then you're reading.</p>
+        </div>
+        <ol class="showcase__list onboard__list">
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/onboard-welcome.jpg" alt="Welcome screen: Lock your feed until you read. 01 Block distracting apps, 02 Read to unlock, 03 Track your progress. 2 quick questions, takes 30 seconds." width="690" height="1496" loading="lazy"></div>
+            <p class="shot__label">Welcome</p>
+            <p class="shot__text">Block, read, track</p>
+          </li>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/onboard-plan.jpg" alt="Your reading plan: 8 pages a day, 240 pages a month, 8 minutes a day" width="690" height="1496" loading="lazy"></div>
+            <p class="shot__label">Your plan</p>
+            <p class="shot__text">Built from your answers</p>
+          </li>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/onboard-how.jpg" alt="How it works: 01 Lock your apps, 02 Grab a physical book to read, 03 Snap a photo when you're done, 04 The timer stops and apps unlock" width="690" height="1496" loading="lazy"></div>
+            <p class="shot__label">How it works</p>
+            <p class="shot__text">Lock, read, snap, unlock</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Features -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
@@ -126,37 +154,37 @@
               <p class="delta__result">10 pages logged</p>
             </div>
             <h3>Verified by the page number</h3>
-            <p>Snap the cover to set your book. Snap the page you reach to log your reading. PushToRead counts the difference, so every page is one you actually turned.</p>
+            <p>Count the pages you actually turned. Not a book's total length.</p>
           </article>
 
           <article class="feature">
             <div class="feature__shot"><img src="assets/crop-library.jpg" alt="Library screen with torn-edge receipt cards for Reading, Finished, and Quotes" width="760" height="598" loading="lazy"></div>
             <h3>A library that feels like paper</h3>
-            <p>Reading, Finished, and Quotes, each on its own torn-edge receipt. No shelves to curate. Just what you're reading and what you've done.</p>
+            <p>Reading, Finished, and Quotes as simple receipt cards. No shelves or wishlists.</p>
           </article>
 
           <article class="feature">
             <div class="feature__shot feature__shot--short"><img src="assets/crop-finished.jpg" alt="Finished card for The Midnight Train by Matt Haig: finished Dec 28, 10 pages logged, 26s read" width="760" height="308" loading="lazy"></div>
             <h3>An archive of finished books</h3>
-            <p>Every book you finish gets a card with the date, the pages you logged, and the time you spent reading it.</p>
+            <p>Every completed book records its date, pages logged, and time read.</p>
           </article>
 
           <article class="feature">
             <div class="feature__shot feature__shot--short"><img src="assets/crop-early.jpg" alt="Time's up screen with buttons for Yes, Scan Page 6, plus 2 minutes, and Finished the book early" width="760" height="359" loading="lazy"></div>
             <h3>Never stuck on a short book</h3>
-            <p>Need more time? Add two minutes. Hit the last page before your goal? Tap "Finished the book early" and you're done.</p>
+            <p>Add two minutes or tap "Finished the book early" to wrap up cleanly.</p>
           </article>
 
           <article class="feature">
             <div class="feature__shot feature__shot--tall"><img src="assets/crop-settings.jpg" alt="Settings: daily page goal of 5 pages, reading pace Standard 60 seconds, lock apps at 8:00 AM, active days every day, open apps for the rest of the day" width="760" height="1005" loading="lazy"></div>
             <h3>Your rules, set once</h3>
-            <p>Pick your daily page goal and reading pace. Choose when apps lock, which days, and how long they stay open after you read. Select the apps to pause with Apple's Screen Time picker.</p>
+            <p>Set your daily goal, pace, lock schedule, and Screen Time apps.</p>
           </article>
 
           <article class="feature">
             <div class="feature__shot feature__shot--tall"><img src="assets/crop-progress.jpg" alt="Progress screen: 10 pages today, 10 in the last 7 days, 1 unlock, 26 seconds reading time, a weekly pace chart, and recent unlocks" width="760" height="1217" loading="lazy"></div>
             <h3>Proof you're reading again</h3>
-            <p>Pages today, this week, and all time. Every unlock, your reading pace, and a Reader Rank that grows with every verified page.</p>
+            <p>Daily deltas, weekly pace, unlocks, and Reader Ranks in one log.</p>
           </article>
         </div>
       </div>
@@ -198,7 +226,7 @@
       <div class="container privacy__inner">
         <div class="privacy__copy">
           <p class="eyebrow eyebrow--light">Privacy &amp; on-device trust</p>
-          <h2 id="privacy-title">Everything is read on your iPhone.</h2>
+          <h2 id="privacy-title">Everything stays on your iPhone.</h2>
           <ul class="privacy__points">
             <li><strong>Pages stay on your phone.</strong> Page scans are processed on your iPhone. Your photos aren't uploaded to us.</li>
             <li><strong>Screen Time stays private.</strong> The apps you pause come to PushToRead as Apple's private tokens, which don't tell us which apps they are.</li>
@@ -207,7 +235,7 @@
           <a class="privacy__link" href="privacy.html">Read the privacy policy</a>
         </div>
         <div class="privacy__shot">
-          <img src="assets/crop-ondevice.jpg" alt="Scan Page 6 card: Center the number printed on page 6 in the frame. Everything is read on your iPhone." width="760" height="624" loading="lazy">
+          <img src="assets/crop-ondevice.jpg" alt="Scan Page 6 card: Center the number printed on page 6 in the frame. Read further? Scan the last page you reached instead." width="760" height="624" loading="lazy">
         </div>
       </div>
     </section>
@@ -245,6 +273,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=43" defer></script>
+  <script src="app.js?v=45" defer></script>
 </body>
 </html>

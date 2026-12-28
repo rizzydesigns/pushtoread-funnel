@@ -210,6 +210,12 @@ section[id] { scroll-margin-top: 72px; }
 .shot__text { margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--ink); }
 .showcase__hint { margin-top: .5rem; text-align: center; font-size: .82rem; color: var(--muted); }
 
+/* Onboarding strip: three screens, compact */
+.onboard { padding: 56px 0; }
+.onboard__head { text-align: center; }
+.onboard__head .section__lead { margin: 0 auto; }
+.onboard__list { margin-top: 28px; }
+
 /* Features */
 .no-clutter {
   list-style: none; padding: 0;
@@ -412,6 +418,9 @@ section[id] { scroll-margin-top: 72px; }
   .nav__logo { width: 50px; height: 50px; }
   .nav__inner { min-height: 72px; }
   .features { grid-template-columns: repeat(3, 1fr); }
+  .onboard { padding: 72px 0; }
+  .onboard .onboard__list { grid-template-columns: repeat(3, 1fr); max-width: 680px; margin: 36px auto 0; padding: 0 0 24px; }
+  .onboard .onboard__list .shot:nth-child(even) { transform: translateY(24px); }
   .hero { padding: 36px 0 64px; }
   .hero h1 { max-width: 16em; }
   .hero__sub { font-size: 18px; }
