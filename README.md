@@ -10,10 +10,10 @@ privacy.html           Privacy policy (review before launch)
 terms.html             Terms (review before launch)
 support.html           Support page and FAQ
 styles.css             All styles
-app.js                 Mobile menu, phone screenshot swap, waitlist form
+app.js                 App Store link setting and mobile menu
 CNAME                  Custom domain (pushtoread.com)
 logo.png               Logo in the top bar
-header-banner.png      Wide wordmark above the waitlist
+header-banner.png      Wide wordmark above the download section
 favicon.ico, favicon-32.png, icon-192.png, apple-touch-icon.png   Icons
 assets/                App screenshots and crops used on the page (JPG)
 ```
@@ -26,12 +26,11 @@ and `crop-*.jpg` (feature cards and privacy strip).
 To swap one, upload a new file with the same name.
 Upload link: github.com/rizzydesigns/pushtoread-funnel/upload/main/assets
 
-## Waitlist
+## App Store link
 
-Set `WAITLIST_WEBHOOK_URL` at the top of `app.js` to a form endpoint (Formspree, Kit, MailerLite, Buttondown, or a Cloudflare Worker).
-It receives `{ email, source, submittedAt, pageUrl }` as JSON.
-Then add that endpoint's domain to `connect-src` in the Content Security Policy at the top of `index.html`.
-Until then the form shows the thank-you message but sends nothing.
+Set `APP_STORE_URL` at the top of `app.js` to your live App Store link once the app is approved.
+Every App Store button on every page uses it. While it is `"#"`, the buttons read
+"Coming soon to the App Store" and do nothing when tapped.
 
 ## Run locally
 

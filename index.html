@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- When WAITLIST_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <title>PushToRead | Lock your feed until you read</title>
   <meta name="description" content="PushToRead is an iPhone app that pauses your distracting apps until you read today's pages in a real book. Snap the cover, read, scan the page you reached, and your feed unlocks.">
@@ -27,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,69 +48,58 @@
         <a href="#pricing">Pricing</a>
         <a href="#privacy">Privacy</a>
         <a href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
-        <a class="nav__cta" href="#waitlist">Get Early Access</a>
+        <a class="nav__cta" href="#" data-app-store data-pending-text="Coming soon">Download</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero with app screen showcase -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow">iOS reading &amp; focus app</p>
-          <h1 id="hero-title">Lock your feed until you read.</h1>
-          <p class="hero__sub">PushToRead pauses your distracting apps until you read today's pages in a real, paper book. Snap the cover, read, scan the page you reached. Then scroll.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--primary" href="#waitlist">Get Early Access</a>
-            <a class="btn btn--ghost" href="#how">See how it works</a>
-          </div>
-          <p class="hero__note">Coming to iPhone · 7-day free trial</p>
+      <div class="container hero__copy">
+        <p class="eyebrow eyebrow--center">iOS reading &amp; focus app</p>
+        <h1 id="hero-title">Lock your feed until you read.</h1>
+        <p class="hero__sub">PushToRead pauses your distracting apps until you read today's pages in a real, paper book. Snap the cover, read, scan the page you reached. Then scroll.</p>
+        <div class="hero__ctas">
+            <a class="appstore" href="#" data-app-store>
+              <svg class="appstore__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              <span class="appstore__text"><span class="appstore__small" data-app-store-small>Download on the</span><span class="appstore__big">App Store</span></span>
+            </a>
+          <a class="btn btn--ghost" href="#features">See features</a>
         </div>
-
-        <div class="hero__device">
-          <div class="phone">
-            <span class="phone__island" aria-hidden="true"></span>
-            <img class="phone__img" src="assets/screen-today.jpg" alt="PushToRead Today screen showing The Midnight Train as the active book, 0 of 5 pages read today, pages 1 to 6, and a Start Reading Timer button" width="690" height="1496" fetchpriority="high">
-          </div>
-        </div>
+        <p class="hero__note">For iPhone · 7-day free trial</p>
       </div>
-    </section>
 
-    <!-- How it works -->
-    <section class="section section--oat" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title">Four steps. One real book.</h2>
-        <p class="section__lead">No e-reader, no honor system. PushToRead checks the page number in your actual book.</p>
-
-        <ol class="steps" aria-label="How PushToRead works">
-          <li class="step">
-            <div class="step__phone"><img src="assets/step-1-cover.jpg" alt="Your Book screen: the app found The Midnight Train from a cover photo and asks which page you're on" width="690" height="1496" loading="lazy"></div>
-            <p class="step__num">Step 1</p>
-            <h3>Snap your book cover</h3>
-            <p>Photograph the cover and PushToRead finds the title and author. Tell it the page you're on, or snap that page too.</p>
+      <div class="container showcase" id="how" aria-labelledby="how-title">
+        <h2 class="visually-hidden" id="how-title">How it works</h2>
+        <ol class="showcase__list">
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/screen-today.jpg" alt="Today screen showing The Midnight Train as the active book, 0 of 5 pages read today, pages 1 to 6, and a Start Reading Timer button" width="690" height="1496" fetchpriority="high"></div>
+            <p class="shot__label">Today</p>
+            <p class="shot__text">Your active book</p>
           </li>
-          <li class="step">
-            <div class="step__phone"><img src="assets/step-2-timer.jpg" alt="Reading session timer at 4:58 for pages 1 to 6, with the note 5 pages at 60 seconds each" width="690" height="1496" loading="lazy"></div>
-            <p class="step__num">Step 2</p>
-            <h3>Read with the session timer</h3>
-            <p>Your goal sets the clock: 5 pages at 60 seconds each. Put the phone down. The timer keeps running when it's locked.</p>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/step-1-cover.jpg" alt="Your Book screen: the app found The Midnight Train from a cover photo and asks which page you're on" width="690" height="1496" fetchpriority="high"></div>
+            <p class="shot__label">1. Snap</p>
+            <p class="shot__text">Photograph the cover</p>
           </li>
-          <li class="step">
-            <div class="step__phone"><img src="assets/step-3-scan.jpg" alt="Page scan result: That looks like page 11, with a button to log page 11 for 10 pages" width="690" height="1496" loading="lazy"></div>
-            <p class="step__num">Step 3</p>
-            <h3>Scan the page to unlock</h3>
-            <p>Snap the page number you reached. It's read on your iPhone. Kept going past your goal? It sees page 11 and logs all 10 pages.</p>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/step-2-timer.jpg" alt="Reading session timer at 4:58 for pages 1 to 6, 5 pages at 60 seconds each" width="690" height="1496" fetchpriority="high"></div>
+            <p class="shot__label">2. Read</p>
+            <p class="shot__text">Read on a timer</p>
           </li>
-          <li class="step">
-            <div class="step__phone"><img src="assets/step-4-unlock.jpg" alt="Celebration screen: Nice work! You read to page 11. 10 pages logged." width="690" height="1496" loading="lazy"></div>
-            <p class="step__num">Step 4</p>
-            <h3>Unlock and track progress</h3>
-            <p>Your apps open for the rest of the day, and every verified page lands in your reading log and Reader Rank.</p>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/step-3-scan.jpg" alt="Page scan result: That looks like page 11, with a button to log page 11 for 10 pages" width="690" height="1496" loading="lazy"></div>
+            <p class="shot__label">3. Verify</p>
+            <p class="shot__text">Scan your last page</p>
+          </li>
+          <li class="shot">
+            <div class="shot__phone"><img src="assets/step-4-unlock.jpg" alt="Celebration screen: Nice work! You read to page 11. 10 pages logged." width="690" height="1496" loading="lazy"></div>
+            <p class="shot__label">4. Unlock</p>
+            <p class="shot__text">Your apps open</p>
           </li>
         </ol>
-        <p class="steps__hint" aria-hidden="true">Swipe to see all four steps</p>
+        <p class="showcase__hint" aria-hidden="true">Swipe to see every screen</p>
       </div>
     </section>
 
@@ -196,7 +184,12 @@
         </div>
 
         <p class="plans__fine">Subscriptions are billed through your Apple ID. You'll get a heads-up before your trial ends. Cancel at least 24 hours before it ends and you won't be charged. Manage or cancel anytime in your iPhone Settings.</p>
-        <a class="btn btn--primary plans__cta" href="#waitlist">Get Early Access</a>
+        <div class="plans__cta">
+          <a class="appstore" href="#" data-app-store>
+            <svg class="appstore__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            <span class="appstore__text"><span class="appstore__small" data-app-store-small>Download on the</span><span class="appstore__big">App Store</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -219,32 +212,18 @@
       </div>
     </section>
 
-    <!-- Waitlist -->
-    <section class="section waitlist" id="waitlist" aria-labelledby="waitlist-title">
-      <div class="container waitlist__inner">
-        <img class="waitlist__banner" src="header-banner.png" alt="" width="1400" height="271">
-        <p class="eyebrow eyebrow--center">Early access</p>
-        <h2 id="waitlist-title">Be first to lock your feed.</h2>
-        <p class="waitlist__sub">Join the waitlist and we'll email you when PushToRead is ready for iPhone.</p>
-
-        <form class="waitlist__form" id="waitlist-form" novalidate>
-          <div class="waitlist__row">
-            <label class="visually-hidden" for="waitlist-email">Email address</label>
-            <input type="email" id="waitlist-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="waitlist-error">
-            <button type="submit" class="btn btn--primary" id="waitlist-submit">Get Early Access</button>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="waitlist-company">Company</label>
-            <input type="text" id="waitlist-company" name="company" tabindex="-1" autocomplete="off">
-          </div>
-          <p class="waitlist__error" id="waitlist-error" hidden>Please enter a valid email address.</p>
-          <p class="waitlist__fine">No spam. One email when the app is ready, plus the occasional update. Unsubscribe anytime.</p>
-        </form>
-
-        <div class="waitlist__done" id="waitlist-done" hidden tabindex="-1">
-          <p class="waitlist__done-title">You're on the list.</p>
-          <p>We'll email you as soon as PushToRead is ready. Until then, the newsletter is the best place to follow along.</p>
-          <a class="btn btn--ghost" href="https://pushtoread.substack.com" rel="noopener">Read the newsletter</a>
+    <!-- Download -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="container download__inner">
+        <img class="download__banner" src="header-banner.png" alt="" width="1400" height="271">
+        <p class="eyebrow eyebrow--center">Get the app</p>
+        <h2 id="download-title">Read first. Scroll later.</h2>
+        <p class="download__sub">Try PushToRead Pro free for 7 days. Then $29.99 a year or $4.99 a month.</p>
+        <div class="download__cta">
+          <a class="appstore" href="#" data-app-store>
+            <svg class="appstore__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            <span class="appstore__text"><span class="appstore__small" data-app-store-small>Download on the</span><span class="appstore__big">App Store</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -257,6 +236,7 @@
         <p class="footer__copy">&copy; <span id="year">2026</span> PushToRead. iPhone is a trademark of Apple Inc.</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
+        <a href="#" data-app-store>App Store</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms</a>
         <a href="support.html">Support</a>
@@ -265,6 +245,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=41" defer></script>
+  <script src="app.js?v=43" defer></script>
 </body>
 </html>
