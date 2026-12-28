@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <title>Privacy Policy | PushToRead</title>
-  <meta name="description" content="How PushToRead handles your information, including Screen Time data.">
+  <meta name="description" content="How PushToRead handles your information, including page scans and Screen Time data.">
   <link rel="canonical" href="https://pushtoread.com/privacy.html">
   <meta name="theme-color" content="#F5F2EB">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,18 +28,26 @@
   </header>
   <main id="main" class="page">
     <div class="container">
-      <!-- DRAFT: review before launch and before submitting to the App Store. Confirm every statement matches how the app actually works. -->
+      <!-- DRAFT: review before launch and before submitting to the App Store.
+           Confirm each statement matches the shipped app, especially that cover identification
+           happens on the device and that no photos or reading data leave the phone. -->
       <h1>Privacy Policy</h1>
-      <p class="page__meta">Last updated December 24, 2026</p>
+      <p class="page__meta">Last updated December 28, 2026</p>
 
-      <p>PushToRead is an iPhone app that pauses distracting apps until you finish your daily reading. This policy explains what information the app and this website handle, and what we do with it.</p>
+      <p>PushToRead is an iPhone app that pauses distracting apps until you read today's pages in a physical book. This policy explains what the app and this website handle, and what we do with it.</p>
+
+      <h2>Camera, cover, and page scans</h2>
+      <p>PushToRead uses your camera to photograph a book's cover and the page number you reach. These photos are processed on your iPhone to identify the book and read the page number. We do not upload your photos to our servers.</p>
 
       <h2>Screen Time and Family Controls</h2>
-      <p>PushToRead uses Apple's Screen Time and Family Controls frameworks to pause the apps you choose. Apple runs these controls on your device. The apps you select are passed to PushToRead as private tokens that do not reveal which apps they are, and your app usage stays on your iPhone.</p>
+      <p>PushToRead uses Apple's Screen Time and Family Controls frameworks to pause the apps you choose. The apps you select come to PushToRead as private tokens from Apple, which do not reveal which apps they are. Your app usage stays on your iPhone.</p>
       <p>We do not collect, sell, or share your Screen Time data or the list of apps you pause.</p>
 
       <h2>Reading activity</h2>
-      <p>Your reading targets, timer sessions, page counts, and streaks are stored on your device so the app and its widgets can show your progress. We do not sell or share this information.</p>
+      <p>Your books, page goal, reading pace, lock schedule, reading sessions, pages logged, unlocks, quotes, and Reader Rank are stored on your device so the app can show your progress. We do not sell or share this information.</p>
+
+      <h2>Subscriptions</h2>
+      <p>PushToRead Pro is sold through Apple's App Store. Apple handles payment. We do not receive your payment card details.</p>
 
       <h2>Waitlist and newsletter</h2>
       <p>If you join the early access waitlist on this website, we collect your email address so we can tell you when the app is available and send occasional updates. You can unsubscribe at any time using the link in any email. We do not sell your email address.</p>
@@ -72,6 +80,6 @@
       </nav>
     </div>
   </footer>
-  <script src="app.js?v=40" defer></script>
+  <script src="app.js?v=41" defer></script>
 </body>
 </html>

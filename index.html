@@ -6,17 +6,17 @@
   <!-- When WAITLIST_WEBHOOK_URL is set in app.js, add that webhook's domain to connect-src below. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <title>PushToRead | Lock your feed until you read</title>
-  <meta name="description" content="PushToRead is an iPhone app that pauses your distracting apps until you finish today's reading. Hit your timer or page goal, and your feed unlocks.">
+  <meta name="description" content="PushToRead is an iPhone app that pauses your distracting apps until you read today's pages in a real book. Snap the cover, read, scan the page you reached, and your feed unlocks.">
   <link rel="canonical" href="https://pushtoread.com/">
-  <meta name="theme-color" content="#F5F2EB">
+  <meta name="theme-color" content="#F3EFE8">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pushtoread.com/">
   <meta property="og:title" content="PushToRead | Lock your feed until you read">
-  <meta property="og:description" content="An iPhone app that pauses your distracting apps until you finish today's reading.">
+  <meta property="og:description" content="An iPhone app that pauses your distracting apps until you read today's pages in a real book.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="PushToRead | Lock your feed until you read">
-  <meta name="twitter:description" content="An iPhone app that pauses your distracting apps until you finish today's reading.">
+  <meta name="twitter:description" content="An iPhone app that pauses your distracting apps until you read today's pages in a real book.">
 
   <!-- Favicons. All files live in the repo root, next to index.html. -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +46,7 @@
       <nav class="nav__menu" id="nav-menu" aria-label="Main">
         <a href="#how">How It Works</a>
         <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
         <a href="#privacy">Privacy</a>
         <a href="https://pushtoread.substack.com" rel="noopener">Newsletter</a>
         <a class="nav__cta" href="#waitlist">Get Early Access</a>
@@ -54,138 +55,171 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero -->
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">iOS reading &amp; focus app</p>
           <h1 id="hero-title">Lock your feed until you read.</h1>
-          <p class="hero__sub">PushToRead pauses your distracting apps every day until you hit your reading timer or page target. Read first. Scroll later.</p>
+          <p class="hero__sub">PushToRead pauses your distracting apps until you read today's pages in a real, paper book. Snap the cover, read, scan the page you reached. Then scroll.</p>
           <div class="hero__ctas">
             <a class="btn btn--primary" href="#waitlist">Get Early Access</a>
             <a class="btn btn--ghost" href="#how">See how it works</a>
           </div>
-          <p class="hero__note">Coming to iPhone · Free to join the waitlist</p>
+          <p class="hero__note">Coming to iPhone · 7-day free trial</p>
         </div>
 
         <div class="hero__device">
-          <!-- To show a real screenshot, upload it as assets/app-screenshot.png (portrait, about 1179 × 2556). -->
-          <div class="phone" data-screenshot>
-            <div class="phone__screen">
-              <img class="phone__img" src="assets/app-screenshot.png" alt="PushToRead app showing an active reading session" width="1179" height="2556">
-              <div class="mock" aria-hidden="true">
-                <div class="mock__status"><span>9:41</span><span class="mock__island"></span><span class="mock__icons"></span></div>
-                <p class="mock__label">Today's reading</p>
-                <div class="mock__ring">
-                  <svg viewBox="0 0 120 120" focusable="false">
-                    <circle class="mock__ring-track" cx="60" cy="60" r="52"></circle>
-                    <circle class="mock__ring-fill" cx="60" cy="60" r="52"></circle>
-                  </svg>
-                  <div class="mock__time"><strong>12:48</strong><span>of 20 min</span></div>
-                </div>
-                <p class="mock__pages">14 of 20 pages</p>
-                <div class="mock__locked">
-                  <p class="mock__locked-title">Paused until you finish</p>
-                  <div class="mock__apps">
-                    <span class="mock__app"></span><span class="mock__app"></span><span class="mock__app"></span><span class="mock__app"></span>
-                  </div>
-                </div>
-                <span class="mock__button">Keep reading</span>
-              </div>
-            </div>
+          <div class="phone">
+            <span class="phone__island" aria-hidden="true"></span>
+            <img class="phone__img" src="assets/screen-today.jpg" alt="PushToRead Today screen showing The Midnight Train as the active book, 0 of 5 pages read today, pages 1 to 6, and a Start Reading Timer button" width="690" height="1496" fetchpriority="high">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. How it works -->
-    <section class="section section--cream" id="how" aria-labelledby="how-title">
+    <!-- How it works -->
+    <section class="section section--oat" id="how" aria-labelledby="how-title">
       <div class="container">
         <p class="eyebrow">How it works</p>
-        <h2 id="how-title">Three steps. No willpower required.</h2>
-        <ol class="steps">
+        <h2 id="how-title">Four steps. One real book.</h2>
+        <p class="section__lead">No e-reader, no honor system. PushToRead checks the page number in your actual book.</p>
+
+        <ol class="steps" aria-label="How PushToRead works">
           <li class="step">
-            <span class="step__num" aria-hidden="true">1</span>
-            <h3>Set your daily target</h3>
-            <p>Pick a reading timer, a page count, or both. Ten minutes counts. So does twenty pages.</p>
+            <div class="step__phone"><img src="assets/step-1-cover.jpg" alt="Your Book screen: the app found The Midnight Train from a cover photo and asks which page you're on" width="690" height="1496" loading="lazy"></div>
+            <p class="step__num">Step 1</p>
+            <h3>Snap your book cover</h3>
+            <p>Photograph the cover and PushToRead finds the title and author. Tell it the page you're on, or snap that page too.</p>
           </li>
           <li class="step">
-            <span class="step__num" aria-hidden="true">2</span>
-            <h3>Pause your distracting apps</h3>
-            <p>Choose the apps that eat your time. PushToRead uses Apple's Screen Time controls to pause them until you've read.</p>
+            <div class="step__phone"><img src="assets/step-2-timer.jpg" alt="Reading session timer at 4:58 for pages 1 to 6, with the note 5 pages at 60 seconds each" width="690" height="1496" loading="lazy"></div>
+            <p class="step__num">Step 2</p>
+            <h3>Read with the session timer</h3>
+            <p>Your goal sets the clock: 5 pages at 60 seconds each. Put the phone down. The timer keeps running when it's locked.</p>
           </li>
           <li class="step">
-            <span class="step__num" aria-hidden="true">3</span>
-            <h3>Read to unlock</h3>
-            <p>Hit your target and your apps come back for the rest of the day. Miss it and they stay paused.</p>
+            <div class="step__phone"><img src="assets/step-3-scan.jpg" alt="Page scan result: That looks like page 11, with a button to log page 11 for 10 pages" width="690" height="1496" loading="lazy"></div>
+            <p class="step__num">Step 3</p>
+            <h3>Scan the page to unlock</h3>
+            <p>Snap the page number you reached. It's read on your iPhone. Kept going past your goal? It sees page 11 and logs all 10 pages.</p>
+          </li>
+          <li class="step">
+            <div class="step__phone"><img src="assets/step-4-unlock.jpg" alt="Celebration screen: Nice work! You read to page 11. 10 pages logged." width="690" height="1496" loading="lazy"></div>
+            <p class="step__num">Step 4</p>
+            <h3>Unlock and track progress</h3>
+            <p>Your apps open for the rest of the day, and every verified page lands in your reading log and Reader Rank.</p>
           </li>
         </ol>
+        <p class="steps__hint" aria-hidden="true">Swipe to see all four steps</p>
       </div>
     </section>
 
-    <!-- 3. App and widget showcase -->
+    <!-- Features -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <p class="eyebrow">Features</p>
-        <h2 id="features-title">Built to get you reading, not scrolling.</h2>
+        <h2 id="features-title">Built for paper books. Nothing else.</h2>
+        <ul class="no-clutter" aria-label="What PushToRead leaves out">
+          <li>No e-books</li>
+          <li>No wishlists</li>
+          <li>No total-page tracking</li>
+          <li>Just the pages you read today</li>
+        </ul>
+
         <div class="features">
-          <article class="feature">
-            <div class="feature__art feature__art--timer" aria-hidden="true">
-              <svg viewBox="0 0 120 120" focusable="false">
-                <circle class="art-ring-track" cx="60" cy="60" r="44"></circle>
-                <circle class="art-ring-fill" cx="60" cy="60" r="44"></circle>
-              </svg>
-              <span class="art-ring-time">18:20</span>
+          <article class="feature feature--delta">
+            <div class="feature__art" aria-hidden="true">
+              <div class="delta">
+                <span class="delta__page">p. 1</span>
+                <span class="delta__arrow">&rarr;</span>
+                <span class="delta__page">p. 11</span>
+              </div>
+              <p class="delta__result">10 pages logged</p>
             </div>
-            <h3>Active Reading Timer</h3>
-            <p>Start a session and the timer runs while you read. Your apps unlock the moment you hit today's goal.</p>
+            <h3>Verified by the page number</h3>
+            <p>Snap the cover to set your book. Snap the page you reach to log your reading. PushToRead counts the difference, so every page is one you actually turned.</p>
           </article>
+
           <article class="feature">
-            <div class="feature__art feature__art--widget" aria-hidden="true">
-              <div class="art-widget">
-                <span class="art-widget__label">Streak</span>
-                <span class="art-widget__num">12</span>
-                <span class="art-widget__sub">days</span>
-              </div>
-              <div class="art-widget art-widget--small">
-                <span class="art-widget__label">Today</span>
-                <span class="art-widget__num art-widget__num--sm">8/20</span>
-                <span class="art-widget__sub">pages</span>
-              </div>
-            </div>
-            <h3>Home Screen Widgets</h3>
-            <p>See today's progress and your streak every time you unlock your phone. A nudge before you reach for the feed.</p>
+            <div class="feature__shot"><img src="assets/crop-library.jpg" alt="Library screen with torn-edge receipt cards for Reading, Finished, and Quotes" width="760" height="598" loading="lazy"></div>
+            <h3>A library that feels like paper</h3>
+            <p>Reading, Finished, and Quotes, each on its own torn-edge receipt. No shelves to curate. Just what you're reading and what you've done.</p>
           </article>
+
           <article class="feature">
-            <div class="feature__art feature__art--log" aria-hidden="true">
-              <div class="art-bars">
-                <span class="art-bar art-bar--1"></span><span class="art-bar art-bar--2"></span><span class="art-bar art-bar--3"></span><span class="art-bar art-bar--4"></span><span class="art-bar art-bar--5"></span><span class="art-bar art-bar--6"></span><span class="art-bar art-bar--7"></span>
-              </div>
-              <div class="art-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            </div>
-            <h3>Reading Streaks &amp; Page Log</h3>
-            <p>Log your pages and watch the days stack up. Proof that you're reading again, not just meaning to.</p>
+            <div class="feature__shot feature__shot--short"><img src="assets/crop-finished.jpg" alt="Finished card for The Midnight Train by Matt Haig: finished Dec 28, 10 pages logged, 26s read" width="760" height="308" loading="lazy"></div>
+            <h3>An archive of finished books</h3>
+            <p>Every book you finish gets a card with the date, the pages you logged, and the time you spent reading it.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__shot feature__shot--short"><img src="assets/crop-early.jpg" alt="Time's up screen with buttons for Yes, Scan Page 6, plus 2 minutes, and Finished the book early" width="760" height="359" loading="lazy"></div>
+            <h3>Never stuck on a short book</h3>
+            <p>Need more time? Add two minutes. Hit the last page before your goal? Tap "Finished the book early" and you're done.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__shot feature__shot--tall"><img src="assets/crop-settings.jpg" alt="Settings: daily page goal of 5 pages, reading pace Standard 60 seconds, lock apps at 8:00 AM, active days every day, open apps for the rest of the day" width="760" height="1005" loading="lazy"></div>
+            <h3>Your rules, set once</h3>
+            <p>Pick your daily page goal and reading pace. Choose when apps lock, which days, and how long they stay open after you read. Select the apps to pause with Apple's Screen Time picker.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__shot feature__shot--tall"><img src="assets/crop-progress.jpg" alt="Progress screen: 10 pages today, 10 in the last 7 days, 1 unlock, 26 seconds reading time, a weekly pace chart, and recent unlocks" width="760" height="1217" loading="lazy"></div>
+            <h3>Proof you're reading again</h3>
+            <p>Pages today, this week, and all time. Every unlock, your reading pace, and a Reader Rank that grows with every verified page.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Privacy strip -->
+    <!-- Pricing -->
+    <section class="section section--oat" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">PushToRead Pro</h2>
+        <p class="section__lead">Start with a 7-day free trial. Full access to app locking, the live reading timer, and private on-device page scanning.</p>
+
+        <div class="plans">
+          <article class="plan plan--best">
+            <p class="plan__badge">Best value</p>
+            <h3>Annual</h3>
+            <p class="plan__price"><span class="plan__amount">$29.99</span> <span class="plan__per">per year</span></p>
+            <p class="plan__note">About $2.50 a month · 7-day free trial</p>
+          </article>
+          <article class="plan">
+            <h3>Monthly</h3>
+            <p class="plan__price"><span class="plan__amount">$4.99</span> <span class="plan__per">per month</span></p>
+            <p class="plan__note">Cancel anytime</p>
+          </article>
+        </div>
+
+        <p class="plans__fine">Subscriptions are billed through your Apple ID. You'll get a heads-up before your trial ends. Cancel at least 24 hours before it ends and you won't be charged. Manage or cancel anytime in your iPhone Settings.</p>
+        <a class="btn btn--primary plans__cta" href="#waitlist">Get Early Access</a>
+      </div>
+    </section>
+
+    <!-- Privacy -->
     <section class="privacy" id="privacy" aria-labelledby="privacy-title">
       <div class="container privacy__inner">
-        <div class="privacy__icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><path d="M24 4 8 10v12c0 10.5 6.8 18.9 16 22 9.2-3.1 16-11.5 16-22V10L24 4Z"></path><path class="privacy__check" d="m17 24 5 5 9-10"></path></svg>
-        </div>
-        <div>
+        <div class="privacy__copy">
           <p class="eyebrow eyebrow--light">Privacy &amp; on-device trust</p>
-          <h2 id="privacy-title">Your screen time stays on your phone.</h2>
-          <p class="privacy__text">PushToRead uses Apple's Screen Time and Family Controls on your device. Which apps you pause and how you use them stays on your iPhone. We never sell it, and we never share it.</p>
+          <h2 id="privacy-title">Everything is read on your iPhone.</h2>
+          <ul class="privacy__points">
+            <li><strong>Pages stay on your phone.</strong> Page scans are processed on your iPhone. Your photos aren't uploaded to us.</li>
+            <li><strong>Screen Time stays private.</strong> The apps you pause come to PushToRead as Apple's private tokens, which don't tell us which apps they are.</li>
+            <li><strong>Never sold. Never shared.</strong> We don't sell or share your reading or Screen Time data.</li>
+          </ul>
           <a class="privacy__link" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <div class="privacy__shot">
+          <img src="assets/crop-ondevice.jpg" alt="Scan Page 6 card: Center the number printed on page 6 in the frame. Everything is read on your iPhone." width="760" height="624" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- 5. Waitlist -->
+    <!-- Waitlist -->
     <section class="section waitlist" id="waitlist" aria-labelledby="waitlist-title">
       <div class="container waitlist__inner">
         <img class="waitlist__banner" src="header-banner.png" alt="" width="1400" height="271">
@@ -231,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=40" defer></script>
+  <script src="app.js?v=41" defer></script>
 </body>
 </html>

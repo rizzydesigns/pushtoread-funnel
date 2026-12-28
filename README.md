@@ -15,13 +15,15 @@ CNAME                  Custom domain (pushtoread.com)
 logo.png               Logo in the top bar
 header-banner.png      Wide wordmark above the waitlist
 favicon.ico, favicon-32.png, icon-192.png, apple-touch-icon.png   Icons
-assets/app-screenshot.png   Optional. Real app screenshot for the phone frame
+assets/                App screenshots and crops used on the page (JPG)
 ```
 
-## App screenshot
+## App screenshots
 
-Upload a portrait iPhone screenshot (about 1179 × 2556) as `assets/app-screenshot.png`.
-Until it exists, the phone frame shows a built-in mock reading screen, never a broken image.
+All page images live in `assets/`:
+`screen-today.jpg` (hero), `step-1-cover.jpg` to `step-4-unlock.jpg` (How it works),
+and `crop-*.jpg` (feature cards and privacy strip).
+To swap one, upload a new file with the same name.
 Upload link: github.com/rizzydesigns/pushtoread-funnel/upload/main/assets
 
 ## Waitlist
