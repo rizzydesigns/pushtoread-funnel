@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,39 +31,122 @@
       <h1>Support</h1>
       <p class="page__meta">We read every message.</p>
 
-      <p>Need help with PushToRead? Email <a href="mailto:support@pushtoread.com">support@pushtoread.com</a> and include your iPhone model and iOS version if something isn't working.</p>
+      <p>Need help with PushToRead? Email <a href="mailto:help@pushtoread.com">help@pushtoread.com</a> and include your iPhone model and iOS version if something isn't working.</p>
 
-      <p class="eyebrow page__eyebrow">Common questions</p>
+      <p class="eyebrow page__eyebrow" id="faq-title">Common questions</p>
 
-      <h2>How does PushToRead know I read?</h2>
-      <p>Snap your book's cover to set it as your active book, and tell the app the page you're on. After your reading session, snap the page number you reached. PushToRead counts the pages in between. Everything stays on your iPhone.</p>
-
-      <h2>What if the page won't scan?</h2>
-      <p>Tap "Type the Page Instead" on the scan screen and enter the page number yourself.</p>
-
-      <h2>What if I read past my goal?</h2>
-      <p>Snap any page you read up to. If your goal ends on page 50 and you read to page 55, the app logs the extra pages, and bonus pages count toward your Reader Rank.</p>
-
-      <h2>What if my book ends before my goal?</h2>
-      <p>On the scan screen, tap "Finished This Book." The book moves to your Finished shelf and you won't get stuck.</p>
-
-      <h2>What if I need more time?</h2>
-      <p>Tap "+2 min" any time during your session. The timer keeps running if you lock your phone.</p>
-
-      <h2>How is the timer set?</h2>
-      <p>Your daily page goal times your reading pace. At the Standard pace of 60 seconds a page, a 5-page goal gives you 5 minutes. Change both in Settings.</p>
-
-      <h2>When do my apps lock and unlock?</h2>
-      <p>Set a lock time and active days in Settings. Your chosen apps lock at that time until you hit your page goal, then stay open for as long as you choose, such as the rest of the day.</p>
-
-      <h2>Why does PushToRead ask for Screen Time access?</h2>
-      <p>Pausing apps on iPhone requires Apple's Screen Time permission. Your Screen Time data stays on your device. See the <a href="privacy.html">privacy policy</a> for details.</p>
-
-      <h2>How do I cancel my free trial or subscription?</h2>
-      <p>Open your iPhone's Settings, tap your name, then Subscriptions, and choose PushToRead Pro. Cancel at least 24 hours before your trial or billing period ends to avoid being charged.</p>
-
-      <h2>Where do I get the app?</h2>
-      <p><a href="#" data-app-store><span data-app-store-small>Download PushToRead on the</span> App Store</a>. It runs on iPhone.</p>
+      <div class="faq" data-faq>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+              <span class="faq__text">How does PushToRead know I read?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a1">
+            <div class="faq__inner"><p>Snap your book's cover to set it as your active book, and tell the app the page you're on. After your reading session, snap the page number you reached. PushToRead counts the pages in between. Everything stays on your iPhone.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+              <span class="faq__text">What if the page won't scan?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a2">
+            <div class="faq__inner"><p>Tap "Type the Page Instead" on the scan screen and enter the page number yourself.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+              <span class="faq__text">What if I read past my goal?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a3">
+            <div class="faq__inner"><p>Snap any page you read up to. If your goal ends on page 50 and you read to page 55, the app logs the extra pages, and bonus pages count toward your Reader Rank.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+              <span class="faq__text">What if my book ends before my goal?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a4">
+            <div class="faq__inner"><p>On the scan screen, tap "Finished This Book." The book moves to your Finished shelf and you won't get stuck.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+              <span class="faq__text">What if I need more time?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a5">
+            <div class="faq__inner"><p>Tap "+2 min" any time during your session. The timer keeps running if you lock your phone.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+              <span class="faq__text">How is the timer set?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a6">
+            <div class="faq__inner"><p>Your daily page goal times your reading pace. At the Standard pace of 60 seconds a page, a 5-page goal gives you 5 minutes. Change both in Settings.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+              <span class="faq__text">When do my apps lock and unlock?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a7">
+            <div class="faq__inner"><p>Set a lock time and active days in Settings. Your chosen apps lock at that time until you hit your page goal, then stay open for as long as you choose, such as the rest of the day.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
+              <span class="faq__text">Why does PushToRead ask for Screen Time access?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a8">
+            <div class="faq__inner"><p>Pausing apps on iPhone requires Apple's Screen Time permission. Your Screen Time data stays on your device. See the <a href="privacy.html">privacy policy</a> for details.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q9" aria-expanded="false" aria-controls="faq-a9">
+              <span class="faq__text">How do I cancel my free trial or subscription?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a9">
+            <div class="faq__inner"><p>Open your iPhone's Settings, tap your name, then Subscriptions, and choose PushToRead Pro. Cancel at least 24 hours before your trial or billing period ends to avoid being charged.</p></div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h2 class="faq__q">
+            <button class="faq__btn" type="button" id="faq-q10" aria-expanded="false" aria-controls="faq-a10">
+              <span class="faq__text">Where do I get the app?</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="faq__panel" id="faq-a10">
+            <div class="faq__inner"><p><a href="#" data-app-store><span data-app-store-small>Download PushToRead on the</span> App Store</a>. It runs on iPhone.</p></div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
   <footer class="footer">
@@ -80,6 +163,6 @@
       </nav>
     </div>
   </footer>
-  <script src="app.js?v=43" defer></script>
+  <script src="app.js?v=47" defer></script>
 </body>
 </html>

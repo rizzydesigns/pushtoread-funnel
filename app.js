@@ -67,12 +67,31 @@
     });
   }
 
+  /* ========== FAQ ACCORDION ========== */
+  function setupFaq() {
+    var faqs = document.querySelectorAll("[data-faq]");
+    Array.prototype.forEach.call(faqs, function (faq) {
+      var buttons = faq.querySelectorAll(".faq__btn");
+      Array.prototype.forEach.call(buttons, function (btn) {
+        var item = btn.closest(".faq__item");
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          item.classList.toggle("is-open", open);
+        });
+      });
+      faq.classList.add("is-ready");
+    });
+  }
+
   /* ========== INIT ========== */
   function init() {
     var year = $("year");
     if (year) year.textContent = String(new Date().getFullYear());
     setupAppStore();
     setupNav();
+    setupFaq();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
